@@ -1,0 +1,14 @@
+    staging:
+      - step:
+          name: Make builds
+          runs-on:
+            - self.hosted
+          timeout: 10m
+          clone:
+            depth: full
+          script:
+            - *global-envs
+            - *stg-envs
+            - ./run ci-install
+            - ./run ci-slack "Starting staging build of $APP_NAME"
+            - ./run ci-build stg

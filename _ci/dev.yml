@@ -1,0 +1,17 @@
+    dev:
+      - step:
+          name: Install tools, check code, build
+          runs-on:
+            - self.hosted
+          timeout: 10m
+          script:
+            - *global-envs
+            - *dev-envs
+            - ./run ci-install
+            - ./run format
+            - ./run lint
+            - ./run typecheck
+            - ./run test
+            - ./run ci-bump
+            - ./run ci-slack "Starting dev build of $APP_NAME"
+            - ./run ci-build development

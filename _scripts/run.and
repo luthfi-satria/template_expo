@@ -1,0 +1,25 @@
+#!/bin/sh
+# Scripts related to Android platform management go here
+
+LOCAL_EXPO=./node_modules/.bin/expo
+
+android_start() {
+  $LOCAL_EXPO run:android
+}
+
+
+android_build() {
+  FLAVOR=$1
+  eas build --platform android --profile development --local --non-interactive
+}
+
+
+android_builde() {
+  FLAVOR=$1
+  eas build --platform android --profile development --non-interactive --no-wait
+}
+
+
+if [ "$1" = "start" ]; then android_start ; exit $? ;fi
+if [ "$1" = "build" ]; then android_build $2 ; exit $? ;fi
+if [ "$1" = "builde" ]; then android_builde $2 ; exit $? ;fi

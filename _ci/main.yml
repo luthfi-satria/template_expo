@@ -1,0 +1,14 @@
+    main:
+      - step:
+          name: Make builds
+          runs-on:
+            - self.hosted
+          timeout: 10m
+          clone:
+            depth: full
+          script:
+            - *global-envs
+            - *prod-envs
+            - ./run ci-install
+            - ./run ci-slack "Starting production build of $APP_NAME"
+            - ./run ci-build prod
