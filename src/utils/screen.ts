@@ -22,13 +22,6 @@ const TABLET_REFERENCE_WIDTH = 1024;
 const DESKTOP1_REFERENCE_WIDTH = 1512;
 
 
-// This is the size of a font in the design in figma, sketch, etc
-// Other screen sizes within the break points are scaled to size
-const MOBILE_FONTSIZE_REF = 16;
-const TABLET_FONTSIZE_REF = 16;
-const DESKTOP1_FONTSIZE_REF = 16;
-
-
 //
 export const getScreenType = (wd: ScaledSize) => {
   const screenWidth = wd.width;
