@@ -11,6 +11,10 @@ const DESKTOP1_BREAKPOINT = 1200;
 // const DESKTOP2_BREAKPOINT = 1441;
 
 
+// After this size the app will not scale any more as everything should have a limit
+const DESKTOP_MAX_WIDTH = 1800;
+
+
 // This is the width of the screen in the design in figma, sketch, etc
 // Other screen sizes within the break points are scaled to size
 const MOBILE_REFERENCE_WIDTH = 393;
@@ -47,13 +51,3 @@ export const getDesignRatio = (wd: ScaledSize) => {
     ? (screenWidth / MOBILE_REFERENCE_WIDTH)
     : (isTablet ? (screenWidth / TABLET_REFERENCE_WIDTH) : (screenWidth / DESKTOP1_REFERENCE_WIDTH));
 };
-
-// TODO - to be determined!
-// Return the ratio of fontsize relative vs reference width of design, so font can also scale within break points
-export const getFontRatio = (wd: ScaledSize) => {
-  const screenWidth = wd.width;
-  const { isMobile, isTablet } = getScreenType(wd);
-  return isMobile
-    ? (screenWidth / MOBILE_FONTSIZE_REF)
-    : (isTablet ? (screenWidth / TABLET_FONTSIZE_REF) : (screenWidth / DESKTOP1_FONTSIZE_REF));
-}
