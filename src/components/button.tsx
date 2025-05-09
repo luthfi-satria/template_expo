@@ -1,19 +1,22 @@
 // standard app button
 
 import React from 'react';
-import { Text, TouchableOpacity, TouchableOpacityProps } from 'react-native';
+import { Text, TouchableOpacity, TouchableOpacityProps, useWindowDimensions } from 'react-native';
 
 import appTheme from '@/theme';
+import { getDesignRatio } from '@/utils/screen';
 
 // ### Type / interface
-type StyledButtonProps = TouchableOpacityProps & { color?: string; backgroundColor?: string };
+type StyledButtonProps = TouchableOpacityProps & { color?: string; backgroundColor?: string, width?: number, height?: number };
 
 // ### Styles
 const StyledButton = (props: any) => {
-  const { children, style, backgroundColor, ...allProps } = props;
+  const wd = useWindowDimensions()
+  const dRatio = getDesignRatio(wd);
+
+  const { width, height, children, style, backgroundColor, ...allProps } = props;
   const theme = appTheme;
   const defaultStyle = {
-    minWidth: '100%',
     paddingTop: theme.spacing.small,
     paddingBottom: theme.spacing.small,
     paddingLeft: theme.spacing.small,
@@ -24,8 +27,13 @@ const StyledButton = (props: any) => {
     borderRadius: theme.borderRadius.small,
   };
 
+  const sizeOverride = {
+    width: width ? dRatio * width : undefined,
+    height: height ? dRatio * height : undefined,
+  }
+
   return (
-    <TouchableOpacity style={{ ...defaultStyle, ...style }} {...allProps}>
+    <TouchableOpacity style={{ ...defaultStyle, ...style,  ...sizeOverride }} {...allProps}>
       {children}
     </TouchableOpacity>
   );
@@ -46,9 +54,11 @@ const ButtonText = (props: any) => {
 };
 
 // ### Button Component
-export const Button = ({ color, backgroundColor, ...props }: StyledButtonProps) => {
+export const Button = ({ width, height, color, backgroundColor, ...props }: StyledButtonProps) => {
+  const wd = useWindowDimensions();
+
   return (
-    <StyledButton onPress={props.onPress} backgroundColor={backgroundColor}>
+    <StyledButton width={width} height={height} onPress={props.onPress} backgroundColor={backgroundColor}>
       {typeof props.children === 'string' ? <ButtonText color={color}>{props.children}</ButtonText> : props.children}
     </StyledButton>
   );

@@ -1,16 +1,26 @@
 // DESCRIPTION: give short description of what this page does or shows here
+// Comments indicate where each functions and variables should be placed.
+// Keep comments in this template, but you can remove after copying over for use
 
+// 3rd party imports
 import { useCallback, useState } from 'react';
-import { Button, Text, View } from 'react-native';
-import { ButtonWrapper } from './styles';
+import { Button, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from 'expo-router';
+
+// 1st party imports
+import { ButtonWrapper } from './styles';
+import { getDesignRatio, getScreenType } from '@/utils/screen';
 
 const println = console.log;
 
 
 export const TemplatePage = () => {
   // ### declarations
+  const wd = useWindowDimensions();
+  const { isMobile, isTablet } = getScreenType(wd);
   const [isLoading, setIsLoading] = useState(true);
+
+  const dRatio = getDesignRatio(wd);
 
   // ### general functions
   const add = (a: number, b: number) => {

@@ -1,7 +1,10 @@
 // DESCRIPTION: give short description of what this component does here
 
+// 3rd party imports
 import React, { useEffect, useState } from 'react';
 import { Button, Text, View } from 'react-native';
+
+// 1st party imports
 import { ButtonWrapper } from './styles';
 
 const println = console.log;
