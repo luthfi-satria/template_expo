@@ -29,6 +29,7 @@ export const getScreenType = (wd: ScaledSize) => {
     isLandscape: screenWidth > wd.height,
     isMobile: screenWidth < MOBILE_BREAKPOINT,
     isTablet: (screenWidth >= MOBILE_BREAKPOINT) && (screenWidth < TABLET_BREAKPOINT),
+    isDesktop: screenWidth >= TABLET_BREAKPOINT && screenWidth < DESKTOP1_BREAKPOINT,
     isDesktop1: screenWidth >= DESKTOP1_BREAKPOINT,
   };
 };
