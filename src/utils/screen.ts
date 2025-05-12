@@ -26,11 +26,14 @@ const DESKTOP1_REFERENCE_WIDTH = 1512;
 export const getScreenType = (wd: ScaledSize) => {
   const screenWidth = wd.width;
   return {
+    width: screenWidth,
+    height: wd.height,
     isLandscape: screenWidth > wd.height,
     isMobile: screenWidth < MOBILE_BREAKPOINT,
     isTablet: (screenWidth >= MOBILE_BREAKPOINT) && (screenWidth < TABLET_BREAKPOINT),
-    isDesktop: screenWidth >= TABLET_BREAKPOINT && screenWidth < DESKTOP1_BREAKPOINT,
-    isDesktop1: screenWidth >= DESKTOP1_BREAKPOINT,
+    isDesktop1: screenWidth >= TABLET_BREAKPOINT && screenWidth < DESKTOP1_BREAKPOINT,
+    // isDesktop is reserved for the remainder of desktop sizes
+    isDesktop: screenWidth >= DESKTOP1_BREAKPOINT,
   };
 };
 
