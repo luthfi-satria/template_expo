@@ -1,7 +1,7 @@
 // A dummy page that simply shows the name of the current route and a button to go to another route
 
 import React from 'react';
-import { Switch } from 'react-native';
+import { Switch, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { HeaderFooterLayout } from '@/components/layouts/header_footer_layout';
@@ -10,6 +10,8 @@ import { useAppConfig } from '@/controllers/app_config';
 import { Picker } from '@/components/picker';
 import { getRouter, routePush } from '@/services/router';
 import { useUser } from '@/controllers/user';
+import { getLocalizations } from '@/i18n/lang';
+
 const println = console.log;
 
 const SettingOption = ({ label, children }: { label: string; children: JSX.Element }) => {
@@ -54,6 +56,7 @@ export const SettingsPage = () => {
   };
 
   const isAuthenticated = user.isAuthenticated();
+  const lang = getLocalizations(appConfigState.languageCode);
 
   return (
     <HeaderFooterLayout justifyContent='center' alignItems='center' onPageEnter={onPageEnter}>
@@ -67,14 +70,17 @@ export const SettingsPage = () => {
         </SettingOption>
 
         <SettingOption label={`Current language: ${appConfigState.languageCode}`}>
-          <Picker selectedValue={appConfigState.languageCode} onValueChange={onChangeLanguage}>
-            <Picker.Item label='Select language' value='' />
-            <Picker.Item label='English' value='en' />
-            <Picker.Item label='Spanish' value='es' />
-            <Picker.Item label='Hindi' value='hi' />
-            <Picker.Item label='French' value='fr' />
-            <Picker.Item label='Chinese' value='zh' />
-          </Picker>
+          <View>
+            <Picker selectedValue={appConfigState.languageCode} onValueChange={onChangeLanguage}>
+              <Picker.Item label='Select language' value='' />
+              <Picker.Item label='English' value='en' />
+              <Picker.Item label='Spanish' value='es' />
+              <Picker.Item label='Hindi' value='hi' />
+              <Picker.Item label='French' value='fr' />
+              <Picker.Item label='Chinese' value='zh' />
+            </Picker>
+            <Text>{lang.you_speak_}</Text>
+          </View>
         </SettingOption>
 
         <Spacer />
