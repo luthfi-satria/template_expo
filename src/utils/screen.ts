@@ -10,17 +10,14 @@ const TABLET_BREAKPOINT = 1025;
 const DESKTOP1_BREAKPOINT = 1200;
 // const DESKTOP2_BREAKPOINT = 1441;
 
-
 // After this size the app will not scale any more as everything should have a limit
-const DESKTOP_MAX_WIDTH = 1800;
-
+export const DESKTOP_MAX_WIDTH = 1800;
 
 // This is the width of the screen in the design in figma, sketch, etc
 // Other screen sizes within the break points are scaled to size
-const MOBILE_REFERENCE_WIDTH = 393;
+const MOBILE_REFERENCE_WIDTH = 375;
 const TABLET_REFERENCE_WIDTH = 1024;
 const DESKTOP1_REFERENCE_WIDTH = 1512;
-
 
 //
 export const getScreenType = (wd: ScaledSize) => {

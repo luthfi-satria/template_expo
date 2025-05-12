@@ -60,7 +60,7 @@ export const SettingsPage = () => {
       <ContentWrapper>
         <SectionLabel>App Configuration</SectionLabel>
         <SettingOption label='About'>
-          <Button width={150} onPress={onPressAbout}>About</Button>
+          <Button width={95} height={40} onPress={onPressAbout}>About</Button>
         </SettingOption>
         <SettingOption label={`Dark mode: ${appConfigState.isDarkMode}`}>
           <Switch value={appConfigState.isDarkMode} onValueChange={onChangeDarkMode} />

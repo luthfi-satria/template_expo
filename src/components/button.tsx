@@ -7,11 +7,16 @@ import appTheme from '@/theme';
 import { getDesignRatio } from '@/utils/screen';
 
 // ### Type / interface
-type StyledButtonProps = TouchableOpacityProps & { color?: string; backgroundColor?: string, width?: number, height?: number };
+type StyledButtonProps = TouchableOpacityProps & {
+  color?: string;
+  backgroundColor?: string;
+  width?: number;
+  height?: number;
+};
 
 // ### Styles
 const StyledButton = (props: any) => {
-  const wd = useWindowDimensions()
+  const wd = useWindowDimensions();
   const dRatio = getDesignRatio(wd);
 
   const { width, height, children, style, backgroundColor, ...allProps } = props;
@@ -30,10 +35,10 @@ const StyledButton = (props: any) => {
   const sizeOverride = {
     width: width ? dRatio * width : undefined,
     height: height ? dRatio * height : undefined,
-  }
+  };
 
   return (
-    <TouchableOpacity style={{ ...defaultStyle, ...style,  ...sizeOverride }} {...allProps}>
+    <TouchableOpacity style={{ ...defaultStyle, ...sizeOverride, ...style }} {...allProps}>
       {children}
     </TouchableOpacity>
   );
@@ -55,8 +60,6 @@ const ButtonText = (props: any) => {
 
 // ### Button Component
 export const Button = ({ width, height, color, backgroundColor, ...props }: StyledButtonProps) => {
-  const wd = useWindowDimensions();
-
   return (
     <StyledButton width={width} height={height} onPress={props.onPress} backgroundColor={backgroundColor}>
       {typeof props.children === 'string' ? <ButtonText color={color}>{props.children}</ButtonText> : props.children}
