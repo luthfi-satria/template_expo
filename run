@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 # This script simply provides shortcuts to common commands for mobile development
 # Each platform script should be in separated into it's own file and called from here
