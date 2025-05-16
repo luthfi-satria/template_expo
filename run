@@ -290,7 +290,7 @@ if [ "$1" = "upload.w" ]; then . ./_scripts/run.web upload $2 ; exit $? ; fi # T
 
 
 # Misc commands
-if [ "$1" = "doctor" ]; then npx expo-doctor ; exit $? ; fi
+if [ "$1" = "doctor" ]; then export FLAVOR=prod ; npx expo-doctor ; exit $? ; fi
 
 echo "Unknown command"
 exit 1

@@ -9,14 +9,14 @@ android_start() {
 
 
 android_build() {
-  FLAVOR=$1
-  eas build --platform android --profile development --local --non-interactive
+  export FLAVOR=$1
+  eas build --platform android --profile $FLAVOR --local --non-interactive
 }
 
 
 android_builde() {
-  FLAVOR=$1
-  eas build --platform android --profile development --non-interactive --no-wait
+  export FLAVOR=$1
+  eas build --platform android --profile $FLAVOR --non-interactive --no-wait
 }
 
 

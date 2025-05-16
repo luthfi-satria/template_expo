@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - staging
+      - develop
 
 # Common environment variables
 env:
@@ -27,9 +28,9 @@ jobs:
   # Dont forget to also comment out the needs line in JOB-code-validation
   JOB-check-build-requirements:
     name: Check build requirements
-    # runs-on: ubuntu-22.04
+    # runs-on: ubuntu-24.04
     runs-on:
-      group: rl-ubuntu-22.04
+      group: rl-ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v3
@@ -39,9 +40,9 @@ jobs:
   JOB-code-validation:
     name: Check code
     needs: JOB-check-build-requirements
-    # runs-on: ubuntu-22.04
+    # runs-on: ubuntu-24.04
     runs-on:
-      group: rl-ubuntu-22.04
+      group: rl-ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v3
@@ -79,9 +80,9 @@ jobs:
   JOB-increment-app-version:
     name: Increment app version
     needs: JOB-code-validation
-    # runs-on: ubuntu-22.04
+    # runs-on: ubuntu-24.04
     runs-on:
-      group: rl-ubuntu-22.04
+      group: rl-ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v3
@@ -96,9 +97,9 @@ jobs:
     # if: ${{ false }}  # uncomment to disable
     name: Build Android to slack
     needs: JOB-increment-app-version
-    # runs-on: ubuntu-22.04
+    # runs-on: ubuntu-24.04
     runs-on:
-      group: rl-ubuntu-22.04
+      group: rl-ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v3

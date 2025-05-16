@@ -1,11 +1,15 @@
 
-
 // Production is the default flavor
-let BUNDLEID='io.rokt.mobiletrainer'
+let BUNDLEID='io.rokt.tempapp.prod'
 switch (process.env.FLAVOR) {
-  case 'dev': BUNDLEID='io.rokt.mobiletrainer.dev'; break;
-  case 'stg': BUNDLEID='io.rokt.mobiletrainer.stg'; break;
+  case 'dev': BUNDLEID='io.rokt.tempapp.stg'; break;
+  case 'stg': BUNDLEID='io.rokt.tempapp.stg'; break;
+  case 'prod': BUNDLEID='io.rokt.tempapp.prod'; break;
+  default:
+    console.log(`ERROR: invalid variant/flavor ${process.env.FLAVOR}`);
+    process.exit(1)
 }
+
 
 export default {
   "owner": "js-rocket",

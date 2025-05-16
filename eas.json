@@ -1,6 +1,6 @@
 {
   "build": {
-    "development": {
+    "dev": {
       "developmentClient": true,
       "distribution": "internal",
       "ios": {
@@ -11,7 +11,7 @@
         "buildType": "apk"
       }
     },
-    "staging": {
+    "stg": {
       "distribution": "internal",
       "ios": {
         "resourceClass": "default"
@@ -21,7 +21,7 @@
         "buildType": "app-bundle"
       }
     },
-    "production": {
+    "prod": {
       "ios": {
         "resourceClass": "default"
       },

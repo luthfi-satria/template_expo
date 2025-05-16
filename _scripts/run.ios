@@ -9,13 +9,13 @@ ios_start() {
 
 
 ios_build() {
-  FLAVOR=$1
-  eas build --platform ios --profile development --local --non-interactive
+  export FLAVOR=$1
+  eas build --platform ios --profile $FLAVOR --local --non-interactive
 }
 
 
 ios_builde() {
-  FLAVOR=$1
+  export FLAVOR=$1
   eas build --platform ios --profile $FLAVOR --non-interactive --no-wait
 }
 
