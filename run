@@ -23,6 +23,7 @@ export CPU_ARCH=$(uname -m)
 export DENO_EXE=deno
 export DENO_VERSION="2.2.12"
 export BIN_FOLDER="$HOME/_bin"
+export PATH="$(yarn global bin):$PATH"
 
 
 deno_download_and_install() {
@@ -135,7 +136,7 @@ ci_install() {
   ensure_deno_installed
 
   npm -g install yarn
-  yarn  global add eas-cli
+  yarn global add eas-cli
   yarn install
 }
 
