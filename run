@@ -264,6 +264,7 @@ if [ "$1" = "gen-svg" ]; then generate_svg_icons ; exit $? ; fi
 
 # CI/CD commands
 if [ "$1" = "ci-install" ]; then ci_install ; exit $? ; fi
+if [ "$1" = "ci-prebuild-check" ]; then echo "Unused for now" ; exit $? ; fi
 if [ "$1" = "ci-bump" ]; then ci_bump ; exit $? ; fi # TODO
 if [ "$1" = "ci-slack" ]; then ci_slack "$2" ; exit $? ; fi
 if [ "$1" = "ci-tag-version" ]; then ci_tag_version "$2"; exit $?; fi
