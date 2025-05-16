@@ -81,7 +81,7 @@ jobs:
       - name: send message
         run: |
           cd $PROJECT_PATH
-          ./run ci-slack ":rocket: new template_reactnative dev build in progress"
+          ./run ci-slack ":rocket: new ${APP_NAME} dev build in progress"
 
   JOB-increment-app-version:
     name: Increment app version
@@ -145,7 +145,7 @@ jobs:
 
       - name: Save android artifacts
         if: ${{ env.SAVE_ARTIFACT  == 'true' }}
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: android-result
           path: |
@@ -203,7 +203,7 @@ jobs:
 
       - name: Save IOS result
         if: ${{ env.SAVE_ARTIFACT  == 'true' }}
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ios-result
           path: |
