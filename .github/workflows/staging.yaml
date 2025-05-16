@@ -109,7 +109,7 @@ jobs:
     # runs-on: ubuntu-24.04
     runs-on:
       group: rl-ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v3
       # Cache for node_modules
@@ -161,7 +161,7 @@ jobs:
     # runs-on: macos-15
     runs-on:
       group: rl-macos-15
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v3
       # Cache for node_modules
