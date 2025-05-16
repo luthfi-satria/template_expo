@@ -7,6 +7,8 @@ on:
 # Common environment variables
 env:
   CI: true
+  APP_NAME: template_expo
+  APP_ENV: dev
   SAVE_ARTIFACT: false
   SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
   SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
@@ -14,9 +16,14 @@ env:
   ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
   ANDROID_UPLOAD_KEY_BASE64: ${{ secrets.ANDROID_UPLOAD_KEY_BASE64 }}
   IOS_CERT_P12_PASSWORD: ${{ secrets.IOS_CERT_P12_PASSWORD }}
+
   IOS_UPLOAD_USER: ${{ secrets.IOS_UPLOAD_USER }}
   IOS_UPLOAD_PASSWORD: ${{ secrets.IOS_UPLOAD_PASSWORD }}
   GOOGLE_UPLOAD_JSON_KEY_B64: ${{ secrets.GOOGLE_UPLOAD_JSON_KEY_B64 }}
+
+  ANDROID_OUTPUT_PATH: ./build-*.aab
+  IOS_OUTPUT_PATH: ./build-*.ipa
+
   # For monorepo support.  Set as . if not using a monorepo
   PROJECT_PATH: .
   # change cache version to force updating cache
@@ -90,7 +97,7 @@ jobs:
       - name: Increment build number and commit back to repository
         run: |
           cd $PROJECT_PATH
-          ./run bump
+          ./run ci-bump
 
   JOB-build-android-to-slack:
     # if: ${{ false }}  # uncomment to disable
@@ -118,30 +125,23 @@ jobs:
           cd $PROJECT_PATH
           ./run ci-install
 
-      - name: Get Android code signing file
-        run: |
-          cd $PROJECT_PATH
-          ./appsign android-key-add
-          ls -alh android-key.jks
-
       - name: Build Android APK file
         run: |
           cd $PROJECT_PATH
-          ./run build.a stg
-          ./appsign android-key-remove
+          ./run build.a dev
 
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
           export SEM_VERSION=$(./run android-version $ANDROID_OUTPUT_PATH all)
           echo "App version is: $SEM_VERSION"
-          cp "$ANDROID_OUTPUT_PATH" "app-staging-${SEM_VERSION}.apk"
-          ./run upload-gdrive "app-staging-${SEM_VERSION}.apk" "Android Staging build ${SEM_VERSION}"
+          cp "$ANDROID_OUTPUT_PATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.apk"
+          ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.apk" "Android ${APP_ENV} build ${SEM_VERSION}"
 
       - name: Send slack message with last upload status
         run: |
           cd $PROJECT_PATH
-          ./run slack-last-upload
+          ./run ci-slack-last-upload
 
       - name: Save android artifacts
         if: ${{ env.SAVE_ARTIFACT  == 'true' }}
@@ -177,20 +177,10 @@ jobs:
           cd $PROJECT_PATH
           ./run ci-install
 
-      - name: Get IOS code signing files
-        run: |
-          cd $PROJECT_PATH
-          ./appsign ios-key-add
-
       - name: Build adhoc IPA file
         run: |
           cd $PROJECT_PATH
-          ./run build.i stg
-
-      - name: Remove IOS code signing files
-        run: |
-          cd $PROJECT_PATH
-          ./appsign ios-key-remove
+          ./run build.i dev
 
       - name: Upload to Google Drive
         run: |
@@ -198,13 +188,13 @@ jobs:
           IPA_FILEPATH=$(ls $IOS_OUTPUT_PATH)
           export SEM_VERSION=$(./run ios-version $IPA_FILEPATH all)
           echo "App version is: $SEM_VERSION"
-          cp "$IPA_FILEPATH" "app-staging-${SEM_VERSION}.ipa"
-          ./run upload-gdrive "app-staging-${SEM_VERSION}.ipa" "IOS Staging build ${SEM_VERSION}"
+          cp "$IPA_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.ipa"
+          ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.ipa" "IOS ${APP_ENV} build ${SEM_VERSION}"
 
       - name: Send slack message with last upload status
         run: |
           cd $PROJECT_PATH
-          ./run slack-last-upload
+          ./run ci-slack-last-upload
 
       - name: Copy for saving to artifact
         run: |

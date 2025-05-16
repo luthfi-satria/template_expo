@@ -7,6 +7,8 @@ on:
 # Common environment variables
 env:
   CI: true
+  APP_NAME: template_expo
+  APP_ENV: prod
   SAVE_ARTIFACT: false
   SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
   SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
@@ -17,6 +19,10 @@ env:
   IOS_UPLOAD_USER: ${{ secrets.IOS_UPLOAD_USER }}
   IOS_UPLOAD_PASSWORD: ${{ secrets.IOS_UPLOAD_PASSWORD }}
   GOOGLE_UPLOAD_JSON_KEY_B64: ${{ secrets.GOOGLE_UPLOAD_JSON_KEY_B64 }}
+
+  ANDROID_OUTPUT_PATH: ./build-*.aab
+  IOS_OUTPUT_PATH: ./build-*.ipa
+
   # For monorepo support.  Set as . if not using a monorepo
   PROJECT_PATH: .
   # change cache version to force updating cache
@@ -60,7 +66,7 @@ jobs:
       - name: send message
         run: |
           cd $PROJECT_PATH
-          ./run slack-message ":rocket: new template_reactnative production build in progress"
+          ./run ci-slack-message ":rocket: new template_reactnative production build in progress"
 
 
   JOB-build-android-to-slack:
@@ -84,35 +90,28 @@ jobs:
           cd $PROJECT_PATH
           ./run ci-install
 
-      - name: Get Android code signing file
-        run: |
-          cd $PROJECT_PATH
-          ./appsign android-key-add
-          ls -alh android-key.jks
-
       - name: Build Android AAB Bundle file
         run: |
           cd $PROJECT_PATH
           ./run build.a prod
-          ./appsign android-key-remove
 
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
           export SEM_VERSION=$(./run android-version $ANDROID_OUTPUT_PATH all)
           echo "App version is: $SEM_VERSION"
-          cp "$ANDROID_OUTPUT_PATH" "app-prod-${SEM_VERSION}.aab"
-          ./run upload-gdrive "app-prod-${SEM_VERSION}.aab" "Android production build ${SEM_VERSION}"
+          cp "$ANDROID_OUTPUT_PATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
+          ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab" "Android ${APP_ENV} build ${SEM_VERSION}"
 
       - name: Send slack message with last upload status
         run: |
           cd $PROJECT_PATH
-          ./run slack-last-upload
+          ./run ci-slack-last-upload
 
-      - name: Upload to Google Play Store
-        run: |
-          cd $PROJECT_PATH
-          ./run upload-aab $ANDROID_OUTPUT_PATH
+      # - name: Upload to Google Play Store
+      #   run: |
+      #     cd $PROJECT_PATH
+      #     ./run upload-aab $ANDROID_OUTPUT_PATH
 
       - name: Save android artifacts
         if: ${{ env.SAVE_ARTIFACT  == 'true' }}
@@ -153,22 +152,11 @@ jobs:
         run: |
           cd $PROJECT_PATH
           ./run ci-install
-          ./run ci-install-ios-pods
-
-      - name: Get IOS code signing files
-        run: |
-          cd $PROJECT_PATH
-          ./appsign ios-key-add
 
       - name: Build AppStore IPA file
         run: |
           cd $PROJECT_PATH
-          ./run build-ios appstore
-
-      - name: Remove IOS code signing files
-        run: |
-          cd $PROJECT_PATH
-          ./appsign ios-key-remove
+          ./run build.i prod
 
       - name: Upload to Google Drive
         run: |
@@ -176,19 +164,19 @@ jobs:
           IPA_FILEPATH=$(ls $IOS_OUTPUT_PATH)
           export SEM_VERSION=$(./run ios-version $IPA_FILEPATH all)
           echo "App version is: $SEM_VERSION"
-          cp "$IPA_FILEPATH" "app-prod-${SEM_VERSION}.ipa"
-          ./run upload-gdrive "app-prod-${SEM_VERSION}.ipa" "IOS production build ${SEM_VERSION}"
+          cp "$IPA_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.ipa"
+          ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.ipa" "IOS ${APP_ENV} build ${SEM_VERSION}"
 
       - name: Send slack message with last upload status
         run: |
           cd $PROJECT_PATH
-          ./run slack-last-upload
+          ./run ci-slack-last-upload
 
-      - name: Upload to Apple App Store
-        run: |
-          cd $PROJECT_PATH
-          IPA_FILEPATH=$(ls $IOS_OUTPUT_PATH)
-          ./run ios-upload-ipa
+      # - name: Upload to Apple App Store
+      #   run: |
+      #     cd $PROJECT_PATH
+      #     IPA_FILEPATH=$(ls $IOS_OUTPUT_PATH)
+      #     ./run ios-upload-ipa
 
       - name: Copy for saving to artifact
         run: |

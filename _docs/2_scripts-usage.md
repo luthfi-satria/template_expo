@@ -39,7 +39,7 @@ secret environment variables
 
 Commands from here are mainly for CI/CD pipeline
 
-`./run bump` - increments the the version number in pubspec.yaml or package.json and commits this to the main branch
+`./run ci-bump` - increments the the version number in pubspec.yaml or package.json and commits this to the main branch
 
 `./run build.i prod` - build a production release .ipa file suitable for upload with the next command
 

@@ -191,6 +191,32 @@ ci_slack() {
 }
 
 
+# save file to a folder in Google Drive
+ci_upload_gdrive() {
+  if [ "$1" = "" ]; then echo "This command requires a file parameter"; exit; fi
+  UPLOAD_FILE_PATH="$1"
+  SLACK_MESSAGE="$2"
+
+  # use upload tool
+  node _tools/gdrive.js upload "$UPLOAD_FILE_PATH"
+
+  # wait 3 seconds before trying to get newly uploaded file information
+  sleep 3;
+  FILE_LINK=$(node _tools/gdrive.js getlink "$UPLOAD_FILE_PATH")
+  HAS_LINK=$(awk -v filelink="$FILE_LINK" 'BEGIN{ if (index(filelink,"https")==1) print "YES"}')
+
+  if [ ! -d "build/" ]; then mkdir build ; fi
+
+  if [ "$HAS_LINK" = "YES" ]; then
+    LAST_UPLOAD_MESSAGE="$SLACK_MESSAGE available at: $FILE_LINK"
+    echo "$LAST_UPLOAD_MESSAGE" > build/msg.tmp
+  else
+    LAST_UPLOAD_MESSAGE="Could not upload $SLACK_MESSAGE"
+    echo "$LAST_UPLOAD_MESSAGE" > build/msg.tmp
+  fi
+}
+
+
 ci_tag_version() {
   echo "Extracting version from pubspec.yaml"
   VERSION=$(awk -F ': ' '/^version:/ {print $2}' pubspec.yaml)
@@ -266,7 +292,11 @@ if [ "$1" = "gen-svg" ]; then generate_svg_icons ; exit $? ; fi
 if [ "$1" = "ci-install" ]; then ci_install ; exit $? ; fi
 if [ "$1" = "ci-prebuild-check" ]; then echo "Unused for now" ; exit $? ; fi
 if [ "$1" = "ci-bump" ]; then ci_bump ; exit $? ; fi # TODO
-if [ "$1" = "ci-slack" ]; then ci_slack "$2" ; exit $? ; fi
+
+if [ "$1" = "ci-slack-message" ]; then ci_slack "$2" ; exit $? ; fi
+if [ "$1" = "ci-upload-gdrive" ]; then ci_upload_gdrive "$2" "$3"; exit $?; fi
+if [ "$1" = "ci-slack-last-upload" ]; then ci_slack "$(cat build/msg.tmp)"; rm build/msg.tmp ; exit ; fi
+
 if [ "$1" = "ci-tag-version" ]; then ci_tag_version "$2"; exit $?; fi
 if [ "$1" = "ci-sync-bb2gh" ]; then ci_sync_bb2gh_repo $2 $3 ; exit $? ; fi
 if [ "$1" = "ci-build" ]; then ci_build $2 $3 ; exit $? ; fi
