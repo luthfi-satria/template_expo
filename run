@@ -308,15 +308,15 @@ if [ "$1" = "ci-build" ]; then ci_build $2 $3 ; exit $? ; fi
 if [ "$1" = "start.a" ]; then . ./_scripts/run.and start ; exit $? ; fi
 if [ "$1" = "build.a" ]; then . ./_scripts/run.and build $2 ; exit $? ; fi
 if [ "$1" = "builde.a" ]; then . ./_scripts/run.and builde $2 ; exit $? ; fi
-if [ "$1" = "upload.a" ]; then . ./_scripts/run.and upload $2 ; exit $? ; fi # TODO
 if [ "$1" = "version.a" ]; then . ./_scripts/run.and version "$2" $3 ; exit $? ; fi
+if [ "$1" = "upload.a" ]; then . ./_scripts/run.and upload $2 ; exit $? ; fi # TODO
 
 # ios commands
 if [ "$1" = "start.i" ]; then . ./_scripts/run.ios start ; exit $? ; fi
 if [ "$1" = "build.i" ]; then . ./_scripts/run.ios build $2 ; exit $? ; fi
 if [ "$1" = "builde.i" ]; then . ./_scripts/run.ios builde $2 ; exit $? ; fi
-if [ "$1" = "upload.i" ]; then . ./_scripts/run.ios upload $2 ; exit $? ; fi # TODO
 if [ "$1" = "version.i" ]; then . ./_scripts/run.ios version "$2" $3 ; exit $? ; fi
+if [ "$1" = "upload.i" ]; then . ./_scripts/run.ios upload $2 ; exit $? ; fi # TODO
 
 # web commands
 if [ "$1" = "start.w" ]; then . ./_scripts/run.web start ; exit $? ; fi

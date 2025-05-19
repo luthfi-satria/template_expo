@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - staging
+      - develop
 
 # Common environment variables
 env:
@@ -25,7 +26,7 @@ env:
   IOS_UPLOAD_PASSWORD: ${{ secrets.IOS_UPLOAD_PASSWORD }}
   GOOGLE_UPLOAD_JSON_KEY_B64: ${{ secrets.GOOGLE_UPLOAD_JSON_KEY_B64 }}
 
-  ANDROID_OUTPUT_PATH: ./build-*.aab
+  ANDROID_OUTPUT_PATH: ./build*.aab
   IOS_OUTPUT_PATH: ./build-*.ipa
 
   # For monorepo support.  Set as . if not using a monorepo
