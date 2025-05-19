@@ -104,7 +104,9 @@ jobs:
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
+          ls -hal
           ANDROID_FILEPATH=$(ls $ANDROID_OUTPUT_PATH)
+          echo "ANDROID_FILEPATH: $ANDROID_FILEPATH"
           export SEM_VERSION=$(./run version.a $ANDROID_FILEPATH all)
           echo "App version is: $SEM_VERSION"
           cp "$ANDROID_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
@@ -128,11 +130,6 @@ jobs:
           path: |
             ${{ env.PROJECT_PATH }}/${{ env.ANDROID_OUTPUT_PATH }}
 
-      - name: Save or update cache files
-        run: |
-          cd $PROJECT_PATH
-          ./run ci-cache-save
-
 
   JOB-build-ios-to-slack:
     # if: ${{ false }}  # uncomment to disable
@@ -149,11 +146,6 @@ jobs:
         with:
           path: ${{ env.PROJECT_PATH }}/node_modules
           key: reactnative-${{ runner.os }}-${{ github.repository }}-${{ env.CACHE_VERSION }}
-
-      - name: Load cache files
-        run: |
-          cd $PROJECT_PATH
-          ./run ci-cache-load
 
       - name: Install node modules
         run: |
@@ -197,8 +189,3 @@ jobs:
           name: ios-result
           path: |
             ${{ env.PROJECT_PATH }}/build/ios-result.ipa
-
-      - name: Save or update cache files
-        run: |
-          cd $PROJECT_PATH
-          ./run ci-cache-save
