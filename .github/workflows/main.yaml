@@ -101,7 +101,7 @@ jobs:
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
-          export SEM_VERSION=$(./run android-version $ANDROID_OUTPUT_PATH all)
+          export SEM_VERSION=$(./run version.a $ANDROID_OUTPUT_PATH all)
           echo "App version is: $SEM_VERSION"
           cp "$ANDROID_OUTPUT_PATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
           ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab" "Android ${APP_ENV} build ${SEM_VERSION}"
@@ -165,7 +165,7 @@ jobs:
         run: |
           cd $PROJECT_PATH
           IPA_FILEPATH=$(ls $IOS_OUTPUT_PATH)
-          export SEM_VERSION=$(./run ios-version $IPA_FILEPATH all)
+          export SEM_VERSION=$(./run version.i $IPA_FILEPATH all)
           echo "App version is: $SEM_VERSION"
           cp "$IPA_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.ipa"
           ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.ipa" "IOS ${APP_ENV} build ${SEM_VERSION}"

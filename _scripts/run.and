@@ -20,6 +20,40 @@ android_builde() {
 }
 
 
+android_get_version() {
+  # Gets the versionCode from a apk or aab file
+  FILE_PATH=$1
+  # options for SHOW_ALL is blank, all, or store
+  SHOW_ALL=$2
+  FILE_EXT=$(echo $FILE_PATH | cut -d'.' -f2)
+  AAPT_EXE=$(find $ANDROID_HOME/build-tools -maxdepth 2 -name 'aapt' | head -n1)
+  # if aab file convert to apk to get versionCode
+  if [ "$FILE_EXT" = "aab" ]; then
+    AAPT2_EXE=$(find $ANDROID_HOME/build-tools -maxdepth 2 -name 'aapt2' | head -n1)
+    mkdir .tmp
+    unzip -p $FILE_PATH base/manifest/AndroidManifest.xml > ./.tmp/AndroidManifest.xml
+    cd ./.tmp;
+    # change in FILE_PATH must come after the unzip
+    FILE_PATH=version-xx.apk
+    zip proto_version.apk AndroidManifest.xml > /dev/null
+    $AAPT2_EXE convert proto_version.apk -o ../$FILE_PATH
+    cd ..; rm -rf .tmp;
+  fi
+
+  AWK_APK_VERSION='/versionName=/ { if ("'$SHOW_ALL'" == "all") { print $6 "+" $4;
+  } else if ("'$SHOW_ALL'" == "store")  {
+    print $4 " (" $6 ")";
+  } else
+  print $6; }'
+  SEM_VER=$($AAPT_EXE dump badging $FILE_PATH 2> /dev/null | awk -F "'" "$AWK_APK_VERSION")
+  echo $SEM_VER
+
+  if [ "$FILE_PATH" = "version-xx.apk" ]; then rm $FILE_PATH; fi
+}
+
+
 if [ "$1" = "start" ]; then android_start ; exit $? ;fi
 if [ "$1" = "build" ]; then android_build $2 ; exit $? ;fi
 if [ "$1" = "builde" ]; then android_builde $2 ; exit $? ;fi
+
+if [ "$1" = "version" ]; then android_get_version "$2" $3 ; exit $? ;fi

@@ -20,6 +20,20 @@ ios_builde() {
 }
 
 
+ios_get_version() {
+  FILE_PATH=$1
+  SHOW_ALL=$2
+  AWK_IOS_VERSION="BEGIN { xyz=\"\"; b=\"\"; }
+  /CFBundleShortVersion|CFBundleVersion/ { getline; if (xyz == \"\") xyz=\$3; else b=\$3; }
+  END { if (\"$SHOW_ALL\" == \"all\") print xyz \"+\" b;  else print xyz; }"
+  SEM_VER=$(tar -zxOf $FILE_PATH Payload/*.app/Info.plist | plutil -convert xml1 -r -o - -- - | awk -F '[<>]' "$AWK_IOS_VERSION")
+  echo $SEM_VER
+}
+
+
+
 if [ "$1" = "start" ]; then ios_start ; exit $? ;fi
 if [ "$1" = "build" ]; then ios_build $2 ; exit $? ;fi
 if [ "$1" = "builde" ]; then ios_builde $2 ; exit $? ;fi
+
+if [ "$1" = "version" ]; then ios_get_version "$2" $3; exit $? ;fi
