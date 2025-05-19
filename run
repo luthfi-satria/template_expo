@@ -203,7 +203,7 @@ ci_upload_gdrive() {
 
   # wait 3 seconds before trying to get newly uploaded file information
   sleep 3;
-  FILE_LINK=$(node _tools/gdrive.js getlink "$UPLOAD_FILE_PATH")
+  FILE_LINK=$(node _scripts/gdrive.js getlink "$UPLOAD_FILE_PATH")
   HAS_LINK=$(awk -v filelink="$FILE_LINK" 'BEGIN{ if (index(filelink,"https")==1) print "YES"}')
 
   if [ ! -d "build/" ]; then mkdir build ; fi

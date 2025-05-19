@@ -101,7 +101,8 @@ jobs:
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
-          export SEM_VERSION=$(./run version.a $ANDROID_OUTPUT_PATH all)
+          ANDROID_FILEPATH=$(ls $ANDROID_OUTPUT_PATH)
+          export SEM_VERSION=$(./run version.a "$ANDROID_FILEPATH" all)
           echo "App version is: $SEM_VERSION"
           cp "$ANDROID_OUTPUT_PATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
           ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab" "Android ${APP_ENV} build ${SEM_VERSION}"
