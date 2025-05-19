@@ -10,6 +10,7 @@ android_start() {
 
 android_build() {
   export FLAVOR=$1
+  rm -f build-*.apk build-*.aab
   eas build --platform android --profile $FLAVOR --local --non-interactive
 }
 

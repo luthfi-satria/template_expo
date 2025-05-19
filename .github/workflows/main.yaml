@@ -31,7 +31,7 @@ env:
   # For monorepo support.  Set as . if not using a monorepo
   PROJECT_PATH: .
   # change cache version to force updating cache
-  CACHE_VERSION: 2023-01-30
+  CACHE_VERSION: 2025-05-01
 
 jobs:
   JOB-code-validation:
@@ -41,9 +41,9 @@ jobs:
       group: rl-ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       # Cache for node_modules
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         with:
           path: ${{ env.PROJECT_PATH }}/node_modules
           key: reactnative-${{ runner.os }}-${{ github.repository }}-${{ env.CACHE_VERSION }}
@@ -83,9 +83,9 @@ jobs:
       group: rl-ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       # Cache for node_modules
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         with:
           path: ${{ env.PROJECT_PATH }}/node_modules
           key: reactnative-${{ runner.os }}-${{ github.repository }}-${{ env.CACHE_VERSION }}
@@ -104,9 +104,9 @@ jobs:
         run: |
           cd $PROJECT_PATH
           ANDROID_FILEPATH=$(ls $ANDROID_OUTPUT_PATH)
-          export SEM_VERSION=$(./run version.a "$ANDROID_FILEPATH" all)
+          export SEM_VERSION=$(./run version.a $ANDROID_FILEPATH all)
           echo "App version is: $SEM_VERSION"
-          cp "$ANDROID_OUTPUT_PATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
+          cp "$ANDROID_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
           ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab" "Android ${APP_ENV} build ${SEM_VERSION}"
 
       - name: Send slack message with last upload status
@@ -142,9 +142,9 @@ jobs:
       group: rl-macos-15
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       # Cache for node_modules
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         with:
           path: ${{ env.PROJECT_PATH }}/node_modules
           key: reactnative-${{ runner.os }}-${{ github.repository }}-${{ env.CACHE_VERSION }}
