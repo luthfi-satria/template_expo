@@ -199,7 +199,7 @@ ci_upload_gdrive() {
   SLACK_MESSAGE="$2"
 
   # use upload tool
-  node _tools/gdrive.js upload "$UPLOAD_FILE_PATH"
+  node _scripts/gdrive.js upload "$UPLOAD_FILE_PATH"
 
   # wait 3 seconds before trying to get newly uploaded file information
   sleep 3;
