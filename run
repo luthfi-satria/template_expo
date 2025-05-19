@@ -193,6 +193,7 @@ ci_slack() {
 
 
 # save file to a folder in Google Drive
+# This function needs GOOGLE_UPLOAD_OAUTH_KEY_B64 and GOOGLE_UPLOAD_REFRESH_TOKEN defined globally
 ci_upload_gdrive() {
   if [ "$1" = "" ]; then echo "This command requires a file parameter"; exit; fi
   UPLOAD_FILE_PATH="$1"
