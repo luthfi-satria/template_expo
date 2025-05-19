@@ -107,8 +107,9 @@ jobs:
     name: Build Android to slack
     needs: JOB-increment-app-version
     # runs-on: ubuntu-24.04
-    runs-on:
-      group: rl-ubuntu-24.04
+    runs-on: lnx-vm3
+    # runs-on:
+    #   group: rl-ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v3
