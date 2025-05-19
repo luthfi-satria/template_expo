@@ -139,10 +139,13 @@ jobs:
         run: |
           cd $PROJECT_PATH
           ls
-          echo " -----------------"
-          ./run version.a $ANDROID_FILEPATH all
-          echo " -----------------"
           ANDROID_FILEPATH=$(ls $ANDROID_OUTPUT_PATH)
+          echo $ANDROID_FILEPATH
+          echo " 1-----------------"
+          _scripts/run.and version $ANDROID_FILEPATH all
+          echo " 2-----------------"
+          ./run version.a $ANDROID_FILEPATH all
+          echo " 3-----------------"
           export SEM_VERSION=$(./run version.a $ANDROID_FILEPATH all)
           echo "App version is: $SEM_VERSION"
           cp "$ANDROID_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
