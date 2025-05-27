@@ -3,7 +3,7 @@
 
 # NOTE for AWK search and replace
 # To escape a character you will need 3 forward slashs in a double quoted string
-# These characters need escaping  *  (  .
+# These characters need escaping  *  (  .  +
 
 
 git_commit() {
