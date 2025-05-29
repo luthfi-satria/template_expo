@@ -50,6 +50,17 @@ android_key_remove() {
   rm -f $FULL_KEYFILE_PATH
 }
 
+android_key_check() {
+  FILENAME="$1"
+  FILE_EXTENSION=$(echo $FILENAME | awk '{print tolower(substr($0, length($0)-2, 3))}')
+
+  if [ "$FILE_EXTENSION" = "aab" ]; then
+    keytool -printcert -jarfile "$FILENAME"
+  else
+    apksigner verify --print-certs "$FILENAME"
+  fi
+}
+
 
 
 ####   IOS Key management
@@ -233,7 +244,7 @@ if [ "$1" = "android-key-test" ]; then android_key_test; exit; fi
 if [ "$1" = "android-key-add" ]; then android_key_add; exit; fi
 if [ "$1" = "android-key-remove" ]; then android_key_remove; exit; fi
 # if [ "$1" = "android-key-check" ]; then jarsigner -verify -verbose -certs "$2"; exit; fi
-if [ "$1" = "android-key-check" ]; then keytool -printcert -jarfile "$2"; exit; fi
+if [ "$1" = "android-key-check" ]; then android_key_check "$2"; exit; fi
 
 if [ "$1" = "test" ]; then echo "TODO: PLACEHOLDER"; exit; fi
 

@@ -1,17 +1,23 @@
 {
   "build": {
     "dev": {
-      "developmentClient": true,
+      "env": {
+        "FLAVOR": "dev"
+      },
       "distribution": "internal",
       "ios": {
         "resourceClass": "default"
       },
       "android": {
         "resourceClass": "default",
+        "environment": "production",
         "buildType": "apk"
       }
     },
     "stg": {
+      "env": {
+        "FLAVOR": "stg"
+      },
       "distribution": "internal",
       "ios": {
         "resourceClass": "default"
@@ -22,6 +28,9 @@
       }
     },
     "prod": {
+      "env": {
+        "FLAVOR": "stg"
+      },
       "ios": {
         "resourceClass": "default"
       },

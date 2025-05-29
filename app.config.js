@@ -6,14 +6,14 @@ switch (process.env.FLAVOR) {
   case 'stg': BUNDLEID='io.rokt.tempapp.stg'; break;
   case 'prod': BUNDLEID='io.rokt.tempapp.prod'; break;
   default:
-    console.log(`ERROR: invalid variant/flavor ${process.env.FLAVOR}`);
+    console.log(`ERROR: app.config.js invalid variant/flavor ${process.env.FLAVOR}`);
     process.exit(1)
 }
 
 
 export default {
-  "owner": "js-rocket",
   "expo": {
+    "owner": "js-rocket",
     "name": "template_expo",
     "slug": "expotesta",
     "version": "1.0.0",
