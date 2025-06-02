@@ -87,7 +87,7 @@ jobs:
       - name: send message
         run: |
           cd $PROJECT_PATH
-          ./run ci-slack ":rocket: new ${APP_NAME} dev build in progress"
+          ./run ci-slack-message ":rocket: new ${APP_NAME} dev build in progress"
 
   JOB-increment-app-version:
     name: Increment app version
