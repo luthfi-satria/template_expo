@@ -27,12 +27,11 @@ android_get_version() {
   FILE_PATH="$1"
   # options for SHOW_ALL is blank, all, or store
   SHOW_ALL=$2
-  FILE_EXT=$(echo $FILE_PATH | cut -d'.' -f2)
+  FILE_EXT=$(echo "$FILE_PATH" | awk '{print tolower(substr($0, length($0)-2))}')
   AAPT_EXE=$(find $ANDROID_HOME/build-tools -maxdepth 2 -name 'aapt' | head -n1)
   # if aab file convert to apk to get versionCode
   if [ "$FILE_EXT" = "aab" ]; then
     AAPT2_EXE=$(find $ANDROID_HOME/build-tools -maxdepth 2 -name 'aapt2' | head -n1)
-    echo "DEBUG2: AAPT2_EXE $AAPT2_EXE"
     mkdir .tmp
     unzip -p "$FILE_PATH" base/manifest/AndroidManifest.xml > ./.tmp/AndroidManifest.xml
     cd ./.tmp;
@@ -43,10 +42,6 @@ android_get_version() {
     $AAPT2_EXE convert ./.tmp/proto_version.apk -o "$FILE_PATH"
     rm -rf .tmp;
   fi
-
-  echo "DEBUG1: AAPT_EXE $AAPT_EXE"
-
-  $AAPT_EXE dump badging "$FILE_PATH"
 
   AWK_APK_VERSION='/versionName=/ { if ("'$SHOW_ALL'" == "all") { print $6 "+" $4;
   } else if ("'$SHOW_ALL'" == "store")  {
