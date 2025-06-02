@@ -34,13 +34,14 @@ android_get_version() {
     AAPT2_EXE=$(find $ANDROID_HOME/build-tools -maxdepth 2 -name 'aapt2' | head -n1)
     echo "DEBUG2: AAPT2_EXE $AAPT2_EXE"
     mkdir .tmp
-    unzip -p $FILE_PATH base/manifest/AndroidManifest.xml > ./.tmp/AndroidManifest.xml
+    unzip -p "$FILE_PATH" base/manifest/AndroidManifest.xml > ./.tmp/AndroidManifest.xml
     cd ./.tmp;
     # change in FILE_PATH must come after the unzip
-    FILE_PATH=version-xx.apk
+    FILE_PATH="version-xx.apk"
     zip proto_version.apk AndroidManifest.xml > /dev/null
-    $AAPT2_EXE convert proto_version.apk -o ../$FILE_PATH
-    cd ..; rm -rf .tmp;
+    cd ..
+    $AAPT2_EXE convert ./.tmp/proto_version.apk -o "$FILE_PATH"
+    rm -rf .tmp;
   fi
 
   echo "DEBUG1: AAPT_EXE $AAPT_EXE"
@@ -55,7 +56,7 @@ android_get_version() {
   SEM_VER=$($AAPT_EXE dump badging "$FILE_PATH" 2> /dev/null | awk -F "'" "$AWK_APK_VERSION")
   echo $SEM_VER
 
-  if [ "$FILE_PATH" = "version-xx.apk" ]; then rm $FILE_PATH; fi
+  if [ "$FILE_PATH" = "version-xx.apk" ]; then rm "$FILE_PATH"; fi
 }
 
 
