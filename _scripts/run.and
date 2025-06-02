@@ -17,6 +17,7 @@ android_build() {
 
 android_builde() {
   export FLAVOR=$1
+  rm -f build-*.apk build-*.aab
   eas build --platform android --profile $FLAVOR --non-interactive --no-wait
 }
 
