@@ -138,22 +138,11 @@ jobs:
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
-          ls
           ANDROID_FILEPATH=$(ls $ANDROID_OUTPUT_PATH)
-          echo " 0 -----------------"
-          echo "$ANDROID_HOME"
-          echo " 1 -----------------"
-          echo $ANDROID_FILEPATH
-          echo " 2 -----------------"
-          _scripts/run.and version $ANDROID_FILEPATH all
-          echo " 3 -----------------"
-          ./run version.a $ANDROID_FILEPATH all
-          echo " 3-----------------"
           export SEM_VERSION=$(./run version.a $ANDROID_FILEPATH all)
           echo "App version is: $SEM_VERSION"
           cp "$ANDROID_FILEPATH" "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab"
-          ls 
-          echo './run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab" "Android ${APP_ENV} build ${SEM_VERSION}"'
+          ./run ci-upload-gdrive "${APP_NAME}-${APP_ENV}-${SEM_VERSION}.aab" "Android ${APP_ENV} build ${SEM_VERSION}"
 
       - name: Send slack message with last upload status
         run: |
@@ -169,7 +158,7 @@ jobs:
             ${{ env.PROJECT_PATH }}/${{ env.ANDROID_OUTPUT_PATH }}
 
   JOB-build-ios-to-slack:
-    if: ${{ false }}  # uncomment to disable
+    # if: ${{ false }}  # uncomment to disable
     name: Build IOS to slack
     needs: JOB-increment-app-version
     # runs-on: macos-15

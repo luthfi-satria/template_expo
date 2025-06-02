@@ -103,7 +103,6 @@ jobs:
       - name: Upload to Google Drive
         run: |
           cd $PROJECT_PATH
-          ls -hal
           ANDROID_FILEPATH=$(ls $ANDROID_OUTPUT_PATH)
           echo "ANDROID_FILEPATH: $ANDROID_FILEPATH"
           export SEM_VERSION=$(./run version.a $ANDROID_FILEPATH all)
