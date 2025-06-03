@@ -139,6 +139,7 @@ ci_install() {
   yarn global add eas-cli
   yarn install
 
+  echo "### SHELL: $SHELL"
   echo "### EAS_VERSION:"
   eas -v
   echo "### NVM_VERSION:"
