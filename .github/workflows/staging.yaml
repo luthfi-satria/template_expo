@@ -88,26 +88,10 @@ jobs:
           cd $PROJECT_PATH
           ./run ci-slack-message ":rocket: new ${APP_NAME} staging build in progress"
 
-  JOB-increment-app-version:
-    name: Increment app version
-    needs: JOB-code-validation
-    # runs-on: ubuntu-24.04
-    runs-on:
-      group: rl-ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Increment build number and commit back to repository
-        run: |
-          cd $PROJECT_PATH
-          ./run ci-bump
-
   JOB-build-android-to-slack:
     # if: ${{ false }}  # uncomment to disable
     name: Build Android to slack
-    needs: JOB-increment-app-version
+    needs: JOB-code-validation
     # runs-on: ubuntu-24.04
     runs-on:
       group: rl-ubuntu-24.04
@@ -160,7 +144,7 @@ jobs:
   JOB-build-ios-to-slack:
     # if: ${{ false }}  # uncomment to disable
     name: Build IOS to slack
-    needs: JOB-increment-app-version
+    needs: JOB-code-validation
     # runs-on: macos-15
     runs-on:
       group: rl-macos-15
