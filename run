@@ -138,6 +138,16 @@ ci_install() {
   npm -g install yarn
   yarn global add eas-cli
   yarn install
+
+  echo "### EAS_VERSION:"
+  eas -v
+  echo "### NVM_VERSION:"
+  nvm -v
+  echo "### NODE_VERSION:"
+  node -v
+  echo "### JAVA_VERSION:"
+  java -version
+  javac -version
 }
 
 

@@ -33,7 +33,7 @@ env:
   # For monorepo support.  Set as . if not using a monorepo
   PROJECT_PATH: .
   # change cache version to force updating cache
-  CACHE_VERSION: 2025-06-01
+  CACHE_VERSION: 2025-06-02
 
 jobs:
   # This job can be disabled after the first build succeeds to save about 10 seconds.
