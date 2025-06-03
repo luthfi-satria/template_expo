@@ -44,7 +44,9 @@ export default {
       "favicon": "./src/assets/png/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-font",
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true
