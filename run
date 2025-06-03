@@ -146,9 +146,11 @@ ci_install() {
   nvm -v
   echo "### NODE_VERSION:"
   node -v
+  which node
   echo "### JAVA_VERSION:"
   java -version
   javac -version
+  which javac
 }
 
 
