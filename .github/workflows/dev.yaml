@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - dev
+      - develop
 
 # Common environment variables
 env:
