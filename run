@@ -5,7 +5,7 @@
 
 
 VERSION_BUMP_BRANCH=dev
-
+AUTO_COMMIT_USEREMAIL="no-reply@example.com"
 
 # read environment from a file
 if [ -f ./env.settings ]; then . ./env.settings; fi
@@ -156,7 +156,7 @@ ci_install() {
 
 ci_set_autocommit_user() {
   git config user.name "Bitbucket Pipelines Bot"
-  git config user.email "no-reply@petbarn.com.au"
+  git config user.email "$AUTO_COMMIT_USEREMAIL"
 }
 
 
