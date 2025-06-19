@@ -105,7 +105,9 @@ app_lint() {
 
 app_typecheck() {
   ./node_modules/.bin/tsc --noEmit --allowJs
-  echo "Typecheck status: $?"
+  EXIT_STATUS=$?
+  echo "Typecheck status: $EXIT_STATUS"
+  return $EXIT_STATUS
 }
 
 
