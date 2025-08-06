@@ -39,3 +39,9 @@ yarn-error.*
 _bin/
 android/
 ios/
+
+_archived/
+
+*.apk
+*.aab
+*.ipa

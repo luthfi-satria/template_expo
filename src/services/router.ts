@@ -19,12 +19,12 @@ export const routeCanGoBack = (router: AppRouter) => {
   return router.canGoBack();
 };
 
-export const routeGoBack = (router: AppRouter) => {
-  router.back();
-};
-
 export const routePush = (router: AppRouter, path: string, params?: object) => {
   router.push(path as RelativePathString, params);
+};
+
+export const routePop = (router: AppRouter) => {
+  router.back();
 };
 
 export const routeReplace = (router: AppRouter, path: string, params?: object) => {

@@ -4,7 +4,6 @@
 import React, { FC } from 'react';
 import { ImageBackground, ImageSourcePropType, View, ViewProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from '@react-navigation/native';
 
 import appTheme from '@/theme';
 
@@ -12,8 +11,6 @@ import appTheme from '@/theme';
 type ExtraFullScreenLayoutProps = {
   justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around';
   alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch';
-  onPageEnter?: () => void;
-  onPageExit?: () => void;
   backgroundImageSrc?: ImageSourcePropType;
   resizeMode?: 'cover' | 'contain' | 'stretch' | 'repeat' | 'center';
 };
@@ -68,19 +65,7 @@ export const FullScreenLayout: FC<FullScreenLayoutProps> = ({
   justifyContent = 'center',
   alignItems = 'center',
   style,
-  onPageEnter,
-  onPageExit,
 }) => {
-  useFocusEffect(
-    React.useCallback(() => {
-      if (onPageEnter) onPageEnter();
-      return () => {
-        if (onPageExit) onPageExit();
-      };
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []),
-  );
-
   if (backgroundImageSrc) {
     return (
       <ImagePageWrapper source={backgroundImageSrc} resizeMode={resizeMode} style={style}>

@@ -1,0 +1,6 @@
+@here, FYI React Native Expo builds using your own infrastructure and the local option is slow (about 3 times).
+They are really pushing you towards their paid service:
+https://github.com/expo/eas-cli/issues/1062 
+https://github.com/expo/eas-cli/issues/1189
+Here is how long it takes on our infrastructure
+https://github.com/TheRocketLab/template_expo/actions/runs/15404956932 

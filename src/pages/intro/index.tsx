@@ -20,7 +20,7 @@ export const IntroPage = () => {
       alignItems='center'
       // style={{ borderWidth: 1, borderColor: 'gold' }}
     >
-      <TitleText>App Introduction XZS</TitleText>
+      <TitleText>App Introduction</TitleText>
       <NormalTextWrapper>
         <LogoWrapper>
           <LogoImage source={require('../../assets/png/rl_logo.jpg')} />

@@ -17,7 +17,7 @@ import appTheme from '../../theme';
 import { getRouter, routeReplace } from '@/services/router';
 import { HeaderFooterLayout } from '@/components/layouts/header_footer_layout';
 
-const println = console.log;
+// const println = console.log;
 
 const initialFormField = {
   email: 'js+dev8@rokt.io',
@@ -71,10 +71,6 @@ export const LoginPage = () => {
   };
 
   // #### Event handlers
-  const onPageEnter = () => {
-    println(`LoginPage:onPageEnter ${new Date()}`);
-  };
-
   const onChangeField = {
     email: (val: string) => updateForm(form.email = val),
     pass: (val: string) => updateForm(form.pass = val),
@@ -104,7 +100,7 @@ export const LoginPage = () => {
   const BACKDOOR_UICON = '\u2386';
 
   return (
-    <HeaderFooterLayout onPageEnter={onPageEnter}>
+    <HeaderFooterLayout router={router}>
       <LoginFormWrapper>
         {isBusy && <BusyIndicator />}
         <UnicodeIcon>{BACKDOOR_UICON}</UnicodeIcon>

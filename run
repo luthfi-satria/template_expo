@@ -9,10 +9,11 @@ AUTO_COMMIT_USEREMAIL="no-reply@example.com"
 
 # read environment from a file
 if [ -f ./env.settings ]; then . ./env.settings; fi
-if [ -f ./.env ]; then . ./.env; fi
+if [ -f ./.env.ci ]; then . ./.env.ci ; fi
 # variables read from environments file needs to be exported to be used in some programs
 # such as nodejs using process.env
 export GOOGLE_UPLOAD_FOLDER="$GOOGLE_UPLOAD_FOLDER"
+export FLAVOR=$FLAVOR
 
 
 # TODO remove this line in created project folder

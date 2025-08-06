@@ -12,9 +12,9 @@ import { getRouter, routePush } from '@/services/router';
 import { useUser } from '@/controllers/user';
 import { getLocalizations } from '@/i18n/lang';
 
-const println = console.log;
+// const println = console.log;
 
-const SettingOption = ({ label, children }: { label: string; children: JSX.Element }) => {
+const SettingOption = ({ label, children }: { label: string; children: React.JSX.Element }) => {
   return (
     <Row>
       <ColumnLeft>
@@ -34,10 +34,6 @@ export const SettingsPage = () => {
   const appConfigState = AppConfig.state;
 
   const router = getRouter();
-
-  const onPageEnter = () => {
-    println(`SettingsPage:onPageEnter ${new Date()}`);
-  };
 
   const onChangeDarkMode = (newValue: boolean) => {
     AppConfig.setDarkMode(newValue);
@@ -59,7 +55,7 @@ export const SettingsPage = () => {
   const lang = getLocalizations(appConfigState.languageCode);
 
   return (
-    <HeaderFooterLayout justifyContent='center' alignItems='center' onPageEnter={onPageEnter}>
+    <HeaderFooterLayout justifyContent='center' alignItems='center' router={router} showMenu={false}>
       <ContentWrapper>
         <SectionLabel>App Configuration</SectionLabel>
         <SettingOption label='About'>

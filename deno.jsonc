@@ -10,7 +10,7 @@
     ],
     "rules": {
       "exclude": [
-       //  "no-empty-enum"
+        "jsx-boolean-value",
         "no-explicit-any"
       ]
     }

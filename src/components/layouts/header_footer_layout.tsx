@@ -5,14 +5,13 @@ import { FullScreenLayout } from './full_screen_layout';
 import { CommonHeader } from '@/components/common_header';
 import { Button } from '@/components/button';
 import appTheme from '@/theme';
-import { getRouter, routeCanGoBack, routeGetCurrentName, routeGoBack, routePush } from '@/services/router';
+import { AppRouter, routeCanGoBack, routePop, routePush } from '@/services/router';
 
 // ### type/interface
 type ExtraHeaderFooterLayoutProps = {
   justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around';
   alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch';
-  onPageEnter?: () => void;
-  onPageExit?: () => void;
+  router?: AppRouter;
   showMenu?: boolean;
   showBack?: boolean;
 };
@@ -53,35 +52,29 @@ export const HeaderFooterLayout: FC<HeaderFooterLayoutProps> = ({
   children,
   justifyContent = 'center',
   alignItems = 'center',
+  router,
   showBack = true,
   showMenu = true,
-  onPageEnter,
-  onPageExit,
 }) => {
-  // const navigation = useNavigation();
-  // const route = useRoute();
-  const router = getRouter();
   const theme = appTheme;
 
   const onPressBack = () => {
-    if (routeCanGoBack(router)) routeGoBack(router);
+    if (router && routeCanGoBack(router)) routePop(router);
   };
 
   const onPressMenu = () => {
-    routePush(router, '/settings');
+    if (router) routePush(router, '/settings');
   };
-
-  const currentRouteName = routeGetCurrentName();
 
   const showGoBack = router && routeCanGoBack(router) && showBack;
   // only show menu button if not in settings screen
-  const showMenuButton = showMenu && currentRouteName !== '/settings';
+  const showMenuButton = showMenu;
 
   const BACKBUTTON_UICON = '\u304F';
   const MENUBUTTON_UICON = '\u2630';
 
   return (
-    <FullScreenLayout onPageEnter={onPageEnter} onPageExit={onPageExit}>
+    <FullScreenLayout>
       <CommonHeader
         itemLeft={showGoBack
           ? (
@@ -90,7 +83,7 @@ export const HeaderFooterLayout: FC<HeaderFooterLayoutProps> = ({
             </Button>
           )
           : null}
-        itemCenter={<ButtonText>{' ' || `Route: ${currentRouteName}`}</ButtonText>}
+        itemCenter={<ButtonText></ButtonText>}
         itemRight={showMenuButton
           ? (
             <Button backgroundColor={theme.colors.primary} onPress={onPressMenu}>
