@@ -89,6 +89,14 @@ ensure_deno_installed() {
 }
 
 
+ensure_nvm_installed() {
+  which nvm > /dev/null
+  if [ ! $? = 0 ]; then
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+  fi
+}
+
+
 check_if_deno_installed() {
   which deno > /dev/null
   if [ ! $? = 0 ]; then
@@ -155,14 +163,7 @@ generate_svg_icons() {
 }
 
 
-# Install everything necesary to prepare for CI testing or build
-ci_install() {
-  ensure_deno_installed
-
-  npm -g install yarn
-  yarn global add eas-cli
-  yarn install
-
+ci_precheck() {
   echo "### SHELL: $SHELL"
   echo "### EAS_VERSION:"
   eas -v
@@ -177,6 +178,22 @@ ci_install() {
   which javac
 }
 
+
+# Install everything necesary to prepare for CI testing or build
+ci_install() {
+  ensure_deno_installed
+  ensure_nvm_installed
+
+  nvm install $NODE_VERSION
+  nvm alias default $NODE_VERSION
+  nvm use $NODE_VERSION
+
+  npm -g install yarn
+  yarn global add eas-cli
+  yarn install
+
+  ci_precheck
+}
 
 ci_set_autocommit_user() {
   git config user.name "Bitbucket Pipelines Bot"
@@ -329,7 +346,7 @@ if [ "$1" = "gen-svg" ]; then generate_svg_icons ; exit $? ; fi
 
 # CI/CD commands
 if [ "$1" = "ci-install" ]; then ci_install ; exit $? ; fi
-if [ "$1" = "ci-prebuild-check" ]; then echo "Unused for now" ; exit $? ; fi
+if [ "$1" = "ci-prebuild-check" ]; then ci_precheck ; exit $? ; fi
 if [ "$1" = "ci-bump" ]; then ci_bump ; exit $? ; fi # TODO
 
 if [ "$1" = "ci-slack-message" ]; then ci_slack "$2" ; exit $? ; fi

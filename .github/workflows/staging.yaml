@@ -62,7 +62,7 @@ jobs:
       #     path: ${{ env.PROJECT_PATH }}/node_modules
       #     key: reactnative-${{ runner.os }}-${{ github.repository }}-${{ env.CACHE_VERSION }}
 
-      - name: Install node modules
+      - name: Install all required tools and node modules
         run: |
           cd $PROJECT_PATH
           ./run ci-install
@@ -108,7 +108,7 @@ jobs:
         run: |
           git pull
 
-      - name: Install node modules
+      - name: Install all required tools and node modules
         run: |
           cd $PROJECT_PATH
           ./run ci-install
@@ -161,7 +161,7 @@ jobs:
         run: |
           git pull
 
-      - name: Install node modules
+      - name: Install all required tools and node modules
         run: |
           cd $PROJECT_PATH
           ./run ci-install
