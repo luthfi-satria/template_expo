@@ -10,13 +10,13 @@ ios_start() {
 
 ios_build() {
   export FLAVOR=$1
-  eas build --platform ios --profile $FLAVOR --local --non-interactive
-}
-
-
-ios_builde() {
-  export FLAVOR=$1
-  eas build --platform ios --profile $FLAVOR --non-interactive --no-wait
+  USE_EAS=$2
+  if [ "$USE_EAS" = "eas" ]; then
+    eas build --platform ios --profile $FLAVOR --non-interactive --no-wait
+  else
+    eas build --platform ios --profile $FLAVOR --local 
+    # --non-interactive
+  fi
 }
 
 
@@ -33,7 +33,5 @@ ios_get_version() {
 
 
 if [ "$1" = "start" ]; then ios_start ; exit $? ;fi
-if [ "$1" = "build" ]; then ios_build $2 ; exit $? ;fi
-if [ "$1" = "builde" ]; then ios_builde $2 ; exit $? ;fi
-
+if [ "$1" = "build" ]; then ios_build $2 $3 ; exit $? ;fi
 if [ "$1" = "version" ]; then ios_get_version "$2" $3; exit $? ;fi

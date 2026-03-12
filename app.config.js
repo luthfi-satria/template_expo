@@ -29,7 +29,10 @@ export default {
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": BUNDLEID
+      "bundleIdentifier": BUNDLEID,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
     },
     "android": {
       "package": BUNDLEID,

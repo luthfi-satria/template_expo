@@ -162,9 +162,9 @@ jobs:
     # if: ${{ false }}  # uncomment to disable
     name: Build IOS to slack
     needs: JOB-increment-app-version
-    # runs-on: macos-13
+    # runs-on: macos-26-intel
     runs-on:
-      group: rl-macos-15
+      group: rl-macos-26-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

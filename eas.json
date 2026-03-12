@@ -1,4 +1,7 @@
 {
+  "cli": {
+    "appVersionSource": "local"
+  },
   "build": {
     "dev": {
       "env": {
@@ -29,7 +32,7 @@
     },
     "prod": {
       "env": {
-        "FLAVOR": "stg"
+        "FLAVOR": "prod"
       },
       "ios": {
         "resourceClass": "default"

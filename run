@@ -22,9 +22,30 @@ if [ -d $APP_NAME ]; then cd $APP_NAME ;  fi
 export IS_IOS=$(if [ "${OSTYPE#darwin}" != "$OSTYPE" ]; then echo "1" ; else echo "0" ; fi)
 export CPU_ARCH=$(uname -m)
 export DENO_EXE=deno
-export DENO_VERSION="2.2.12"
+export DENO_VERSION="2.7.5"
 export BIN_FOLDER="$HOME/_bin"
 export PATH="$(yarn global bin):$PATH"
+
+
+is_valid_flavor() {
+  INPUT="$1"
+  FLAVORS_ARRAY=($FLAVOR_LIST)
+  found=false
+  for item in "${FLAVORS_ARRAY[@]}"; do
+    if [ "$item" = "$INPUT" ]; then
+      found=true
+      break
+    fi
+  done
+
+  if $found; then
+    return 0
+  else
+    echo "Invalid flavor: $INPUT"
+    echo "Valid options are: $FLAVOR_LIST"
+    exit 1
+  fi
+}
 
 
 deno_download_and_install() {
@@ -251,7 +272,7 @@ ci_tag_version() {
     exit 1  # Fails the pipeline if the tag already exists
   fi
 
-  echo "âœ… Creating new tag $TAG_NAME"
+  echo "Creating new tag $TAG_NAME"
   git config user.email "no-reply@petbarn.com.au"
   git config user.name "Bitbucket Pipelines Bot"
   git tag -a "$TAG_NAME" -m "Release $TAG_NAME"
@@ -342,6 +363,48 @@ if [ "$1" = "upload.w" ]; then . ./_scripts/run.web upload $2 ; exit $? ; fi # T
 
 # Misc commands
 if [ "$1" = "doctor" ]; then export FLAVOR=prod ; npx expo-doctor ; exit $? ; fi
+if [ "$1" = "clean" ]; then  echo "TODO" ; exit $? ; fi
 
-echo "Unknown command"
+
+echo "Usage: ./run <COMMAND>
+where <COMMAND> and options can be:
+
+ci-install              Install any build dependancies in the CI/CD pipeline
+ci-prebuild-check       run pre-build checks in the CI/CD pipeline
+ci-bump                 increment app version and commit back to repository
+
+format                  format source code files
+lint                    lint source code files
+typecheck               lint source code files
+test                    run unit tests
+
+upload-gdrive <FILE_PATH> <SLACK_MESSAGE>
+                        upload a file to Google Drive
+slack-last-upload       send last uploaded file link to slack
+slack-message <MESSAGE> 
+                        send a slack message. Message must be in quotation marks
+slack-send <MESSAGE> <file_name> <full_file_path>
+                        upload a file to slack with quoted message
+
+start.i                 start IOS app in development mode
+build.i <FLAVOR> [eas]  make an IOS build.  Defaults to local, optional eas parameter for cloud builds
+upload.i                upload IOS build to Google drive
+version.i <FILE_PATH> [all]
+                        Get version of IOS app.  optional 'all' parameter to also get build number
+                    
+start.a                 start Android app in development mode
+build.a <FLAVOR> [eas]  make an Android build Defaults to local, optional eas parameter for cloud builds
+upload.a                upload Android build to Google drive
+version.a <FILE_PATH> [all]
+                        Get version of IOS app.  optional 'all' parameter to also get build number
+
+clean                   clean up all temporary build files and folders
+
+relink-githook          re-apply git commit hook
+update-icon             update app icon from /assets/icon.png
+update-name             update app icon label - TODO UPDATE
+update-app-splash <rrggbb> <square_size>
+                        update main app splash screen background color and image from /assets/splash.png. Image must be square
+generate                manually generate resouces.  This could be language files, JSON files, etc
+"
 exit 1
