@@ -65,38 +65,38 @@ deno_download_and_install() {
   fi
 
   if [ ! -d "$APPS_FOLDER" ]; then mkdir "$APPS_FOLDER" ; fi
-  curl -L -o "$APPS_FOLDER/deno-${DENO_VERSION}.zip" "$DENO_LINK" && unzip -d "$APPS_FOLDER/" "$APPS_FOLDER/deno-${DENO_VERSION}.zip"
+  if [ ! -f "$APPS_FOLDER/deno-${DENO_VERSION}.zip" ]; then
+    curl -L -o "$APPS_FOLDER/deno-${DENO_VERSION}.zip" "$DENO_LINK"
+  fi
+
+  unzip -d "$APPS_FOLDER/" "$APPS_FOLDER/deno-${DENO_VERSION}.zip"
 }
 
 
 ensure_deno_installed() {
-  echo "### Checking if deno is installed"
-  which deno > /dev/null
-  if [ ! $? = 0 ]; then
-    if [ -f "$APPS_FOLDER/deno" ]; then
-      export DENO_EXE="$APPS_FOLDER/deno"
-      return 0
-    fi
-
+  echo "### Checking if deno is installed in expected location: $APPS_FOLDER"
+  if [ ! -f "$APPS_FOLDER/deno" ] || [ ! "$(deno -v)" = "deno $DENO_VERSION" ] ; then
     deno_download_and_install
-
-    # final check
-    if [ -f "$APPS_FOLDER/deno" ]; then
-      export DENO_EXE="$APPS_FOLDER/deno"
-      return 0
-    else
-      exit 1
-    fi
   fi
+
+  # final check
+  if [ -f "$APPS_FOLDER/deno" ]; then
+    export DENO_EXE="$APPS_FOLDER/deno"
+    return 0
+  else
+    exit 1
+  fi
+
 }
 
 
 ensure_nvm_installed() {
   echo "### Checking if nvm is installed"
-  which nvm > /dev/null
-  if [ ! $? = 0 ]; then
+  if [ ! -d "$HOME/.nvm" ]; then
     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+  fi
 
+  if [ -z "${NVM_DIR}" ];then 
     export NVM_DIR="$HOME/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
     [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" 
