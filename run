@@ -177,7 +177,9 @@ generate_svg_icons() {
 ci_precheck() {
   echo "### USER: $USER / $(whoami)"
   echo "### SHELL: $SHELL"
-  echo "### PATH: $PATH"
+  echo "### ENV"
+  env | sort | grep -v 'LS_COLORS='
+  # echo "### PATH: $PATH"
   echo "### EAS_VERSION:"
   eas -v
   echo "### NVM_VERSION:"
