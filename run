@@ -7,6 +7,10 @@
 VERSION_BUMP_BRANCH=dev
 AUTO_COMMIT_USEREMAIL="no-reply@example.com"
 
+# .bashrc is not executed automatically in a GitHub Actions step
+# We need to manually source it to enable nvm.  This assumes .bashrc has the export for NVM_DIR
+if [ -z "${NVM_DIR}" ]; then . ~/.bashrc ; fi
+
 # read environment from a file
 if [ -f ./env.settings ]; then . ./env.settings; fi
 if [ -f ./.env.ci ]; then . ./.env.ci ; fi
