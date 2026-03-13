@@ -20,8 +20,8 @@ android_build() {
   if [ "$USE_EAS" = "eas" ]; then
     yarn eas build --platform android --profile $FLAVOR --non-interactive --no-wait
   else
-    # limit to 4 CPUs to reduce memory usage
-    taskset -c 0-3 \
+    # limit to 6 CPUs to reduce memory usage
+    taskset -c 0-5 \
       yarn eas build --platform android --profile $FLAVOR --local --non-interactive
   fi
 }

@@ -17,6 +17,7 @@ ios_build() {
     yarn eas build --platform ios --profile $FLAVOR --non-interactive --no-wait
   else
     sudo xcode-select -s /Applications/Xcode_${XCODE_VERSION}.app
+    echo "$? Selected Xcode version: ${XCODE_VERSION}"
     yarn eas build --platform ios --profile $FLAVOR --local --non-interactive
   fi
 }

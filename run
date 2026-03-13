@@ -98,6 +98,7 @@ ensure_deno_installed() {
     export DENO_EXE="$APPS_FOLDER/deno"
     return 0
   else
+    echo "ERROR: could not install deno to $APPS_FOLDER/deno"
     exit 1
   fi
 
@@ -123,8 +124,7 @@ check_if_deno_installed() {
     export DENO_EXE="$APPS_FOLDER/deno"
     return 0
   else
-    echo "deno is not installed or set in path.  Please setup deno and try again"
-    exit 1
+    ensure_deno_installed
   fi
 }
 
@@ -193,6 +193,8 @@ ci_precheck() {
   echo "### NODE_VERSION:"
   node -v
   which node
+  echo "### YARN_VERSION:"
+  yarn -v
   echo "### EAS_VERSION:"
   yarn eas -v
   echo "### JAVA_VERSION:"
@@ -217,20 +219,6 @@ ci_install() {
   yarn install
 
   ci_precheck
-
-  # echo "### size of ~/.gradle"
-  # du -hd1 ~/.gradle
-  # rm -rf ~/.gradle
-
-  # echo "### size of android/.gradle"
-  # du -hd1 android/.gradle
-  # rm -rf android/.gradle
-
-  # echo "### size of android/build"
-  # du -hd1 android/build
-  # rm -rf android/build
-
-  # free -h
 
   echo "Done"
 }
@@ -389,7 +377,7 @@ if [ "$1" = "ci-install" ]; then ci_install ; exit $? ; fi
 if [ "$1" = "ci-prebuild-check" ]; then ci_precheck ; exit $? ; fi
 if [ "$1" = "ci-bump" ]; then ci_bump ; exit $? ; fi # TODO
 
-if [ "$1" = "ci-slack-message" ]; then exit 0 ; ci_slack "$2" ; exit $? ; fi
+if [ "$1" = "ci-slack-message" ]; then ci_slack "$2" ; exit $? ; fi
 if [ "$1" = "ci-upload-gdrive" ]; then ci_upload_gdrive "$2" "$3"; exit $?; fi
 if [ "$1" = "ci-slack-last-upload" ]; then ci_slack "$(cat build/msg.tmp)"; rm build/msg.tmp ; exit ; fi
 
