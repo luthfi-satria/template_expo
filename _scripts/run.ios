@@ -14,8 +14,7 @@ ios_build() {
   if [ "$USE_EAS" = "eas" ]; then
     eas build --platform ios --profile $FLAVOR --non-interactive --no-wait
   else
-    eas build --platform ios --profile $FLAVOR --local 
-    # --non-interactive
+    eas build --platform ios --profile $FLAVOR --local --non-interactive
   fi
 }
 
