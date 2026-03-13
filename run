@@ -78,7 +78,7 @@ deno_download_and_install() {
     curl -L -o "$APPS_FOLDER/deno-${DENO_VERSION}.zip" "$DENO_LINK"
   fi
 
-  unzip -d "$APPS_FOLDER/" "$APPS_FOLDER/deno-${DENO_VERSION}.zip"
+  unzip -o -d "$APPS_FOLDER/" "$APPS_FOLDER/deno-${DENO_VERSION}.zip"
 }
 
 
@@ -182,9 +182,10 @@ generate_svg_icons() {
 ci_precheck() {
   echo "### USER: $USER / $(whoami)"
   echo "### SHELL: $SHELL"
-  echo "### ENV"
-  env | sort | grep -v 'LS_COLORS='
-  # echo "### PATH: $PATH"
+  # FOR DEBUG show all environment variables
+  # echo "### ENV"
+  # env | sort | grep -v 'LS_COLORS='
+  echo "### PATH: $PATH"
   echo "### EAS_VERSION:"
   eas -v
   echo "### NVM_VERSION:"
@@ -213,6 +214,20 @@ ci_install() {
   yarn install
 
   ci_precheck
+
+  echo "### size of ~/.gradle"
+  du -hd1 ~/.gradle
+  rm -rf ~/.gradle
+
+  echo "### size of android/.gradle"
+  du -hd1 android/.gradle
+  rm -rf android/.gradle
+
+  echo "### size of android/build"
+  du -hd1 android/build
+  rm -rf android/build
+
+  free -h
 }
 
 ci_set_autocommit_user() {

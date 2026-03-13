@@ -130,16 +130,6 @@ jobs:
         run: |
           cd $PROJECT_PATH
           ./run ci-install
-          echo "size of ~/.gradle"
-          du -hd1 ~/.gradle
-          rm -rf ~/.gradle
-          echo "size of android/.gradle"
-          du -hd1 android/.gradle
-          rm -rf android/.gradle
-          echo "size of android/build"
-          du -hd1 android/build
-          rm -rf android/build
-          free -h
 
       - name: Build Android APK file
         run: |
