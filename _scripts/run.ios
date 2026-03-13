@@ -11,9 +11,12 @@ ios_start() {
 ios_build() {
   export FLAVOR=$1
   USE_EAS=$2
+  rm -f build-*.ipa
+
   if [ "$USE_EAS" = "eas" ]; then
     eas build --platform ios --profile $FLAVOR --non-interactive --no-wait
   else
+    sudo xcode-select -s /Applications/Xcode_${XCODE_VERSION}.app
     eas build --platform ios --profile $FLAVOR --local --non-interactive
   fi
 }

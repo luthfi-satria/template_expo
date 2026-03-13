@@ -17,10 +17,6 @@ android_build() {
   USE_EAS=$2
   rm -f build-*.apk build-*.aab
 
-  echo "### node version:"
-  which node
-  node -v
-
   if [ "$USE_EAS" = "eas" ]; then
     eas build --platform android --profile $FLAVOR --non-interactive --no-wait
   else

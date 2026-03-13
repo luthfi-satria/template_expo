@@ -88,8 +88,8 @@ ensure_deno_installed() {
   fi
 
   # Also download if not the correct version of deno
-  if [ "$($APPS_FOLDER/deno -v)" = "deno $DENO_VERSION" ]; then
-    echo "# deno version mismatch $($APPS_FOLDER/deno -v)"
+  if [ ! "$($APPS_FOLDER/deno -v)" = "deno $DENO_VERSION" ]; then
+    echo "# deno version mismatch $($APPS_FOLDER/deno -v) vs $DENO_VERSION"
     deno_download_and_install
   fi 
 
@@ -389,8 +389,8 @@ if [ "$1" = "ci-prebuild-check" ]; then ci_precheck ; exit $? ; fi
 if [ "$1" = "ci-bump" ]; then ci_bump ; exit $? ; fi # TODO
 
 if [ "$1" = "ci-slack-message" ]; then exit 0 ; ci_slack "$2" ; exit $? ; fi
-if [ "$1" = "ci-upload-gdrive" ]; then exit 0 ; ci_upload_gdrive "$2" "$3"; exit $?; fi
-if [ "$1" = "ci-slack-last-upload" ]; then exit 0 ; ci_slack "$(cat build/msg.tmp)"; rm build/msg.tmp ; exit ; fi
+if [ "$1" = "ci-upload-gdrive" ]; then ci_upload_gdrive "$2" "$3"; exit $?; fi
+if [ "$1" = "ci-slack-last-upload" ]; then ci_slack "$(cat build/msg.tmp)"; rm build/msg.tmp ; exit ; fi
 
 if [ "$1" = "ci-tag-version" ]; then ci_tag_version "$2"; exit $?; fi
 if [ "$1" = "ci-sync-bb2gh" ]; then ci_sync_bb2gh_repo $2 $3 ; exit $? ; fi
