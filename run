@@ -23,7 +23,7 @@ export IS_IOS=$(if [ "${OSTYPE#darwin}" != "$OSTYPE" ]; then echo "1" ; else ech
 export CPU_ARCH=$(uname -m)
 export DENO_EXE=deno
 export DENO_VERSION="2.7.5"
-export BIN_FOLDER="$HOME/_bin"
+export APPS_FOLDER="$HOME/apps"
 export PATH="$(yarn global bin):$PATH"
 
 
@@ -64,23 +64,25 @@ deno_download_and_install() {
     fi
   fi
 
-  if [ ! -d "$BIN_FOLDER" ]; then mkdir "$BIN_FOLDER" ; fi
-  curl -L -o "$BIN_FOLDER/deno.zip" "$DENO_LINK" && unzip -d "$BIN_FOLDER/" "$BIN_FOLDER/deno.zip"
+  if [ ! -d "$APPS_FOLDER" ]; then mkdir "$APPS_FOLDER" ; fi
+  curl -L -o "$APPS_FOLDER/deno-${DENO_VERSION}.zip" "$DENO_LINK" && unzip -d "$APPS_FOLDER/" "$APPS_FOLDER/deno-${DENO_VERSION}.zip"
 }
 
 
 ensure_deno_installed() {
+  echo "### Checking if deno is installed"
   which deno > /dev/null
   if [ ! $? = 0 ]; then
-    if [ -f "$BIN_FOLDER/deno" ]; then
-      export DENO_EXE="$BIN_FOLDER/deno"
+    if [ -f "$APPS_FOLDER/deno" ]; then
+      export DENO_EXE="$APPS_FOLDER/deno"
       return 0
     fi
 
     deno_download_and_install
 
-    if [ -f "$BIN_FOLDER/deno" ]; then
-      export DENO_EXE="$BIN_FOLDER/deno"
+    # final check
+    if [ -f "$APPS_FOLDER/deno" ]; then
+      export DENO_EXE="$APPS_FOLDER/deno"
       return 0
     else
       exit 1
@@ -90,6 +92,7 @@ ensure_deno_installed() {
 
 
 ensure_nvm_installed() {
+  echo "### Checking if nvm is installed"
   which nvm > /dev/null
   if [ ! $? = 0 ]; then
     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
@@ -104,8 +107,8 @@ ensure_nvm_installed() {
 check_if_deno_installed() {
   which deno > /dev/null
   if [ ! $? = 0 ]; then
-    if [ -f "$BIN_FOLDER/deno" ]; then
-      export DENO_EXE="$BIN_FOLDER/deno"
+    if [ -f "$APPS_FOLDER/deno" ]; then
+      export DENO_EXE="$APPS_FOLDER/deno"
       return 0
     fi
 
@@ -169,6 +172,7 @@ generate_svg_icons() {
 
 ci_precheck() {
   echo "### SHELL: $SHELL"
+  echo "### PATH: $PATH"
   echo "### EAS_VERSION:"
   eas -v
   echo "### NVM_VERSION:"
