@@ -84,9 +84,14 @@ deno_download_and_install() {
 
 ensure_deno_installed() {
   echo "### Checking if deno is installed in expected location: $APPS_FOLDER"
-  if [ ! -f "$APPS_FOLDER/deno" ] || [ ! "$(deno -v)" = "deno $DENO_VERSION" ] ; then
+  if [ ! -f "$APPS_FOLDER/deno" ]; then
     deno_download_and_install
   fi
+
+  # Also download if not the correct version of deno
+  if [ "$($APPS_FOLDER/deno -v)" = "deno $DENO_VERSION" ]; then
+    deno_download_and_install
+  fi 
 
   # final check
   if [ -f "$APPS_FOLDER/deno" ]; then
@@ -114,13 +119,10 @@ ensure_nvm_installed() {
 
 
 check_if_deno_installed() {
-  which deno > /dev/null
-  if [ ! $? = 0 ]; then
-    if [ -f "$APPS_FOLDER/deno" ]; then
-      export DENO_EXE="$APPS_FOLDER/deno"
-      return 0
-    fi
-
+  if [ -f "$APPS_FOLDER/deno" ]; then
+    export DENO_EXE="$APPS_FOLDER/deno"
+    return 0
+  else
     echo "deno is not installed or set in path.  Please setup deno and try again"
     exit 1
   fi
@@ -215,19 +217,21 @@ ci_install() {
 
   ci_precheck
 
-  echo "### size of ~/.gradle"
-  du -hd1 ~/.gradle
-  rm -rf ~/.gradle
+  # echo "### size of ~/.gradle"
+  # du -hd1 ~/.gradle
+  # rm -rf ~/.gradle
 
-  echo "### size of android/.gradle"
-  du -hd1 android/.gradle
-  rm -rf android/.gradle
+  # echo "### size of android/.gradle"
+  # du -hd1 android/.gradle
+  # rm -rf android/.gradle
 
-  echo "### size of android/build"
-  du -hd1 android/build
-  rm -rf android/build
+  # echo "### size of android/build"
+  # du -hd1 android/build
+  # rm -rf android/build
 
-  free -h
+  # free -h
+
+  echo "Done"
 }
 
 ci_set_autocommit_user() {
