@@ -18,11 +18,11 @@ android_build() {
   rm -f build-*.apk build-*.aab
 
   if [ "$USE_EAS" = "eas" ]; then
-    eas build --platform android --profile $FLAVOR --non-interactive --no-wait
+    yarn eas build --platform android --profile $FLAVOR --non-interactive --no-wait
   else
     # limit to 4 CPUs to reduce memory usage
     taskset -c 0-3 \
-      eas build --platform android --profile $FLAVOR --local --non-interactive
+      yarn eas build --platform android --profile $FLAVOR --local --non-interactive
   fi
 }
 

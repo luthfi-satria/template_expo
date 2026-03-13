@@ -188,13 +188,13 @@ ci_precheck() {
   # echo "### ENV"
   # env | sort | grep -v 'LS_COLORS='
   echo "### PATH: $PATH"
-  echo "### EAS_VERSION:"
-  eas -v
   echo "### NVM_VERSION:"
   nvm -v
   echo "### NODE_VERSION:"
   node -v
   which node
+  echo "### EAS_VERSION:"
+  yarn eas -v
   echo "### JAVA_VERSION:"
   java -version
   javac -version
@@ -211,8 +211,9 @@ ci_install() {
   nvm alias default $NODE_VERSION
   nvm use $NODE_VERSION
 
-  npm -g install yarn
-  yarn global add eas-cli
+  npm -g install corepack yarn
+  corepack enable
+  yarn set version --only-if-needed berry
   yarn install
 
   ci_precheck
