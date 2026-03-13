@@ -4,6 +4,7 @@
   },
   "build": {
     "dev": {
+      "node": "24.14.0",
       "env": {
         "FLAVOR": "dev"
       },
@@ -18,6 +19,7 @@
       }
     },
     "stg": {
+      "node": "24.14.0",
       "env": {
         "FLAVOR": "stg"
       },
@@ -31,6 +33,7 @@
       }
     },
     "prod": {
+      "node": "24.14.0",
       "env": {
         "FLAVOR": "prod"
       },

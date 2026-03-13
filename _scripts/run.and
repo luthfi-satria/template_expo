@@ -3,6 +3,10 @@
 
 LOCAL_EXPO=./node_modules/.bin/expo
 
+# Limit gradle workers to reduce memory usage
+ORG_GRADLE_PROJECT_org.gradle.workers.max=4
+
+
 android_start() {
   $LOCAL_EXPO run:android
 }
@@ -12,6 +16,10 @@ android_build() {
   export FLAVOR=$1
   USE_EAS=$2
   rm -f build-*.apk build-*.aab
+
+  echo "### node version:"
+  which node
+  node -v
 
   if [ "$USE_EAS" = "eas" ]; then
     eas build --platform android --profile $FLAVOR --non-interactive --no-wait
