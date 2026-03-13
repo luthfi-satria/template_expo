@@ -9,7 +9,12 @@ AUTO_COMMIT_USEREMAIL="no-reply@example.com"
 
 # .bashrc is not executed automatically in a GitHub Actions step
 # We need to manually source it to enable nvm.  This assumes .bashrc has the export for NVM_DIR
-if [ -z "${NVM_DIR}" ]; then echo "### Sourcing $HOME/.bashrc" ; . "$HOME/.bashrc" ; fi
+if [ -z "${NVM_DIR}" ]; then
+  echo "### Enabling nvm to run within this script"
+  export NVM_DIR="$HOME/.nvm"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+fi
 
 # read environment from a file
 if [ -f ./env.settings ]; then . ./env.settings; fi
