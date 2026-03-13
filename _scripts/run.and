@@ -4,7 +4,7 @@
 LOCAL_EXPO=./node_modules/.bin/expo
 
 # Limit number of npm jobs to reduce memory usage
-export npm_config_jobs=4
+export npm_config_jobs=2
 export NODE_OPTIONS="--max-old-space-size=4096"
 
 android_start() {
@@ -13,6 +13,9 @@ android_start() {
 
 
 android_build() {
+  # Setting production mode apparently speeds up the build
+  export NODE_ENV=production
+
   export FLAVOR=$1
   USE_EAS=$2
   rm -f build-*.apk build-*.aab
@@ -20,8 +23,8 @@ android_build() {
   if [ "$USE_EAS" = "eas" ]; then
     yarn eas build --platform android --profile $FLAVOR --non-interactive --no-wait
   else
-    # limit to 6 CPUs to reduce memory usage
-    taskset -c 0-5 \
+    # limit to 2 CPUs to reduce memory usage
+    taskset -c 2-3 \
       yarn eas build --platform android --profile $FLAVOR --local --non-interactive
   fi
 }

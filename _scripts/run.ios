@@ -9,6 +9,9 @@ ios_start() {
 
 
 ios_build() {
+  # Setting production mode apparently speeds up the build
+  export NODE_ENV=production
+
   export FLAVOR=$1
   USE_EAS=$2
   rm -f build-*.ipa
