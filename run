@@ -445,7 +445,7 @@ version.a <FILE_PATH> [all]
 
 clean                   clean up all temporary build files and folders
 
-relink-githook          re-apply git commit hook
+link-githook            re-apply git commit hook
 update-icon             update app icon from /assets/icon.png
 update-name             update app icon label - TODO UPDATE
 update-app-splash <rrggbb> <square_size>
