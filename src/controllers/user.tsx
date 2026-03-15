@@ -1,6 +1,6 @@
 // authentication related functions
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, ReactNode, useContext, useState } from 'react';
 import { StorageKeys } from '../constants';
 import { writeString } from '../utils/storage';
 import { apiPost } from '../utils/api_client';
@@ -103,7 +103,7 @@ const UserContext = createContext(new UserController());
 export const useUser = () => useContext(UserContext);
 
 // export the provider
-export const UserContextProvider = ({ children }: { children: JSX.Element }) => {
+export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState(userDefaultState);
   const values = new UserController();
   values.init(user, setUser);

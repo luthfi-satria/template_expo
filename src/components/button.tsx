@@ -1,7 +1,7 @@
 // standard app button
 
 import React from 'react';
-import { Text, TouchableOpacity, TouchableOpacityProps, useWindowDimensions } from 'react-native';
+import { Text, TextProps, TouchableOpacity, TouchableOpacityProps, useWindowDimensions, ViewStyle } from 'react-native';
 
 import appTheme from '@/theme';
 import { getDesignRatio } from '@/utils/screen';
@@ -14,14 +14,18 @@ type StyledButtonProps = TouchableOpacityProps & {
   height?: number;
 };
 
+type StyledTextProps = TextProps & {
+  color?: string;
+};
+
 // ### Styles
-const StyledButton = (props: any) => {
+const StyledButton = (props: StyledButtonProps) => {
   const wd = useWindowDimensions();
   const dRatio = getDesignRatio(wd);
 
   const { width, height, children, style, backgroundColor, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     paddingTop: theme.spacing.small,
     paddingBottom: theme.spacing.small,
     paddingLeft: theme.spacing.small,
@@ -38,13 +42,13 @@ const StyledButton = (props: any) => {
   };
 
   return (
-    <TouchableOpacity style={{ ...defaultStyle, ...sizeOverride, ...style }} {...allProps}>
+    <TouchableOpacity style={[defaultStyle, sizeOverride, style]} {...allProps}>
       {children}
     </TouchableOpacity>
   );
 };
 
-const ButtonText = (props: any) => {
+const ButtonText = (props: StyledTextProps) => {
   const { children, style, color, ...allProps } = props;
   const theme = appTheme;
   const defaultStyle = {
@@ -52,7 +56,7 @@ const ButtonText = (props: any) => {
     fontSize: theme.fontSizes.medium,
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );

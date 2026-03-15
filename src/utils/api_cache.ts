@@ -13,7 +13,7 @@ const getCacheKey = (url: string) => `${CACHE_PREFIX}${url}`;
 
 const writeCache = async (
   url: string,
-  data: any,
+  data: unknown,
   ttl: number = CACHE_DEFAULT_TTL,
 ) => {
   const cacheData = {

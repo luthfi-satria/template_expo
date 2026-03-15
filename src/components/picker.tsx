@@ -1,7 +1,19 @@
 // A picker/selector component implemented with React-Native Core components
 
-import React, { ReactElement, useEffect, useState } from 'react';
-import { FlatList, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { ReactElement, ReactNode, useEffect, useState } from 'react';
+import {
+  FlatList,
+  Modal,
+  StyleSheet,
+  Text,
+  TextProps,
+  TextStyle,
+  TouchableOpacity,
+  TouchableOpacityProps,
+  View,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
 import appTheme from '../theme';
 
 const PICKER_ITEM_HEIGHT = 50;
@@ -9,124 +21,125 @@ const PICKER_VISIBLE_ITEMS = 5;
 
 type PickerItemProps = { label: string; value: string };
 
+const PickerItem = ({ label, value }: PickerItemProps) => {
+  // TODO: find better attribute to store the value
+  return <Text testID={value}>{label}</Text>;
+};
+
 type PickerProps = {
   selectedValue: string;
   onValueChange: (value: string, index: number) => void;
-  children: ReactElement[];
-};
-
-interface PickerIF {
-  Item: ({ label, value }: PickerItemProps) => JSX.Element;
-}
-
-const Picker_Item = ({ label }: PickerItemProps) => {
-  return <Text>{label}</Text>;
+  children: ReactNode;
 };
 
 // ### Styles
-const PickerLabel = (props: any) => {
+const PickerLabel = (props: TextProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: TextStyle = {
     color: theme.colors.secondary,
     fontSize: theme.fontSizes.medium,
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );
 };
 
-const PickerModalOverlay = (props: any) => {
+const PickerModalOverlay = (props: TouchableOpacityProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.colors.loadingOverlay,
   };
   return (
-    <TouchableOpacity style={{ ...defaultStyle, ...style }} {...allProps}>
+    <TouchableOpacity style={[defaultStyle, style]} {...allProps}>
       {children}
     </TouchableOpacity>
   );
 };
 
-const PickerModalContentContainer = (props: any) => {
+const PickerModalContentContainer = (props: TextProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: TextStyle = {
     backgroundColor: theme.colors.primary,
     width: '80%',
     maxHeight: PICKER_VISIBLE_ITEMS * PICKER_ITEM_HEIGHT,
     borderRadius: theme.borderRadius.medium,
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );
 };
 
-const PickerItemOption = (props: any) => {
+const PickerItemOption = (props: TouchableOpacityProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
-    widht: '100%',
+  const defaultStyle: ViewStyle = {
+    width: '100%',
     height: PICKER_ITEM_HEIGHT,
     paddingVertical: 0,
     paddingHorizontal: theme.spacing.medium,
     justifyContent: 'center',
   };
   return (
-    <TouchableOpacity style={{ ...defaultStyle, ...style }} {...allProps}>
+    <TouchableOpacity style={[defaultStyle, style]} {...allProps}>
       {children}
     </TouchableOpacity>
   );
 };
 
-const PickerItemOptionLabel = (props: any) => {
+const PickerItemOptionLabel = (props: TextProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: TextStyle = {
     color: theme.colors.secondary,
     fontSize: theme.fontSizes.medium,
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );
 };
 
-const PickerItemOptionSeparator = (props: any) => {
+const PickerItemOptionSeparator = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     width: '100%',
     height: 1,
     backgroundColor: theme.colors.secondary,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-const Picker: React.FC<PickerProps> & PickerIF = ({ children, selectedValue, onValueChange }) => {
+const Picker = ({ children, selectedValue, onValueChange }: PickerProps) => {
   const [selectedLabel, setSelectedLabel] = useState('');
   const [opened, setOpened] = useState(false);
 
-  const childrenArray = React.Children.toArray(children) as ReactElement[];
+  // const childrenArray = React.Children.toArray(children) ;
+  const childrenArray = React.Children.map(children, (child) => {
+    return <>{child}</>;
+  }) ?? [];
   const numberOfChildren = childrenArray.length;
 
   const renderItems = ({ item, index }: { item: ReactElement; index: number }) => {
-    const isEmptyItem = item.props.value === '';
+    const itemProps = item!.props as PickerItemProps;
+    const isEmptyItem = itemProps.value === '';
     const handlePressItemOption = () => {
-      if (!isEmptyItem) onValueChange(item.props.value, index);
+      if (!isEmptyItem) onValueChange(itemProps.value, index);
       setOpened(false);
     };
 
@@ -134,7 +147,7 @@ const Picker: React.FC<PickerProps> & PickerIF = ({ children, selectedValue, onV
 
     return (
       <PickerItemOption onPress={handlePressItemOption}>
-        <PickerItemOptionLabel style={pickerStyle.item}>{item.props.label}</PickerItemOptionLabel>
+        <PickerItemOptionLabel style={pickerStyle.item}>{itemProps.label}</PickerItemOptionLabel>
       </PickerItemOption>
     );
   };
@@ -174,8 +187,6 @@ const Picker: React.FC<PickerProps> & PickerIF = ({ children, selectedValue, onV
   );
 };
 
-Picker.Item = Picker_Item;
-
-export { Picker };
+export { Picker, PickerItem };
 
 const styles = StyleSheet.create({ flatList: { width: '100%' } });

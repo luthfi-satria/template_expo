@@ -2,21 +2,25 @@
 // You will notice that the code for ImagePageWrapper is different
 
 import React, { FC } from 'react';
-import { ImageSourcePropType, View, ViewProps } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ImageURISource, View, ViewProps, ViewStyle } from 'react-native';
+import { SafeAreaView, SafeAreaViewProps } from 'react-native-safe-area-context';
 
 import appTheme from '@/theme';
 
 // types/interface
-type ExtraFullScreenLayoutProps = {
-  justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around';
-  alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch';
-  backgroundImageSrc?: ImageSourcePropType;
-  resizeMode?: 'cover' | 'contain' | 'stretch' | 'repeat' | 'center';
+type FullScreenLayoutProps = ViewProps & {
+  justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around' | undefined;
+  alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch' | undefined;
+  backgroundImageSrc?: ImageURISource;
+  resizeMode?: 'cover' | 'contain' | 'stretch' | 'repeat' | 'center' | undefined;
 };
-type FullScreenLayoutProps = ExtraFullScreenLayoutProps & ViewProps;
 
-const PageWrapper = (props: any) => {
+type ImagePageWrapperProps = ViewProps & {
+  source: ImageURISource;
+  resizeMode: 'cover' | 'contain' | 'stretch' | 'repeat' | 'center' | undefined;
+};
+
+const PageWrapper = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
   const defaultStyle = {
@@ -26,13 +30,13 @@ const PageWrapper = (props: any) => {
     backgroundColor: theme.colors.primary,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-const ImagePageWrapper = (props: any) => {
+const ImagePageWrapper = (props: ImagePageWrapperProps) => {
   const { children, style, source, resizeMode, ...allProps } = props;
 
   const defaultStyle = {
@@ -42,7 +46,7 @@ const ImagePageWrapper = (props: any) => {
   };
 
   // Use View component for web platform
-  const webStyle = {
+  const webStyle: ViewStyle = {
     backgroundImage: `url(${source.uri})`,
     backgroundSize: resizeMode,
     backgroundRepeat: 'no-repeat',
@@ -55,11 +59,11 @@ const ImagePageWrapper = (props: any) => {
   );
 };
 
-const ContentContainer = (props: any) => {
+const ContentContainer = (props: SafeAreaViewProps) => {
   const { children, style, ...allProps } = props;
   const defaultStyle = { flex: 1 };
   return (
-    <SafeAreaView style={{ ...defaultStyle, ...style }} {...allProps}>
+    <SafeAreaView style={[defaultStyle, style]} {...allProps}>
       {children}
     </SafeAreaView>
   );

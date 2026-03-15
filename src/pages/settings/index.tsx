@@ -7,7 +7,7 @@ import { Button } from '@/components/button';
 import { HeaderFooterLayout } from '@/components/layouts/header_footer_layout';
 import { ButtonWrapper, ColumnLeft, ColumnRight, ContentWrapper, Label, Row, SectionLabel, Spacer } from './styles';
 import { useAppConfig } from '@/controllers/app_config';
-import { Picker } from '@/components/picker';
+import { Picker, PickerItem } from '@/components/picker';
 import { getRouter, routePush } from '@/services/router';
 import { useUser } from '@/controllers/user';
 import { getLocalizations } from '@/i18n/lang';
@@ -68,12 +68,12 @@ export const SettingsPage = () => {
         <SettingOption label={`Current language: ${appConfigState.languageCode}`}>
           <View>
             <Picker selectedValue={appConfigState.languageCode} onValueChange={onChangeLanguage}>
-              <Picker.Item label='Select language' value='' />
-              <Picker.Item label='English' value='en' />
-              <Picker.Item label='Spanish' value='es' />
-              <Picker.Item label='Hindi' value='hi' />
-              <Picker.Item label='French' value='fr' />
-              <Picker.Item label='Chinese' value='zh' />
+              <PickerItem label='Select language' value='' />
+              <PickerItem label='English' value='en' />
+              <PickerItem label='Spanish' value='es' />
+              <PickerItem label='Hindi' value='hi' />
+              <PickerItem label='French' value='fr' />
+              <PickerItem label='Chinese' value='zh' />
             </Picker>
             <Text>{lang.you_speak_}</Text>
           </View>

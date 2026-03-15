@@ -133,9 +133,9 @@ app_format() {
   check_if_deno_installed
 
   if [ "$1" = "fix" ]; then
-    $DENO_EXE fmt src/
+    $DENO_EXE fmt src/ _template/
   else
-    $DENO_EXE fmt --check src/
+    $DENO_EXE fmt --check src/ _template/
   fi
 }
 
@@ -144,9 +144,9 @@ app_lint() {
   check_if_deno_installed
 
   if [ "$1" = "fix" ]; then
-    $DENO_EXE lint --fix src/
+    $DENO_EXE lint --fix src/ _template/
   else
-    $DENO_EXE lint src/
+    $DENO_EXE lint src/ _template/
   fi
 }
 

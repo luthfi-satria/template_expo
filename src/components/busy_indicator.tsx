@@ -1,11 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, Modal, View } from 'react-native';
+import { ActivityIndicator, Modal, View, ViewProps, ViewStyle } from 'react-native';
 import appTheme from '../theme';
 
-const BusyContainer = (props: any) => {
+const BusyContainer = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     position: 'absolute',
     flex: 1,
     width: '100%',
@@ -15,7 +15,7 @@ const BusyContainer = (props: any) => {
     backgroundColor: theme.colors.loadingOverlay,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );

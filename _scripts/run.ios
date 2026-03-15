@@ -36,7 +36,7 @@ ios_build() {
   else
     sudo xcode-select -s /Applications/Xcode_${XCODE_VERSION}.app
     echo "$? Selected Xcode version: ${XCODE_VERSION}"
-    yarn eas build --platform ios --profile $FLAVOR --local --non-interactive
+    yarn eas build --platform ios --profile $FLAVOR --local --non-interactive 2>&1 | grep -v -e "[RUN_FASTLANE].*Compiling"
   fi
 }
 

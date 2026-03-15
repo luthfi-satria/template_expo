@@ -36,7 +36,7 @@
  * };
  */
 
-import { openDatabaseAsync, SQLiteDatabase, SQLiteRunResult } from 'expo-sqlite';
+import { openDatabaseAsync, SQLiteBindParams, SQLiteDatabase, SQLiteRunResult } from 'expo-sqlite';
 import { getDocumentDirectory } from './fs';
 
 const DATABASE_FILE = 'sqlite.db';
@@ -57,7 +57,7 @@ const createSQLiteService = () => {
 
   const query = async <T>(
     sql: string,
-    params: any[] = [],
+    params: SQLiteBindParams = [],
   ): Promise<{ success: true; result: T[] } | { success: false }> => {
     if (!db) {
       console.warn('Database not initialized. Call init() first.');
@@ -74,7 +74,7 @@ const createSQLiteService = () => {
 
   const execute = async (
     sql: string,
-    params: any[] = [],
+    params: SQLiteBindParams = [],
   ): Promise<
     { success: true; result: SQLiteRunResult } | { success: false }
   > => {

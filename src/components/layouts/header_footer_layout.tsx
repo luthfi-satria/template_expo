@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Text, View, ViewProps } from 'react-native';
+import { Text, TextProps, TextStyle, View, ViewProps, ViewStyle } from 'react-native';
 
 import { FullScreenLayout } from './full_screen_layout';
 import { CommonHeader } from '@/components/common_header';
@@ -8,39 +8,38 @@ import appTheme from '@/theme';
 import { AppRouter, routeCanGoBack, routePop, routePush } from '@/services/router';
 
 // ### type/interface
-type ExtraHeaderFooterLayoutProps = {
-  justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around';
-  alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch';
-  router?: AppRouter;
-  showMenu?: boolean;
-  showBack?: boolean;
+type HeaderFooterLayoutProps = ViewProps & {
+  justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around' | undefined;
+  alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch' | undefined;
+  router?: AppRouter | undefined;
+  showMenu?: boolean | undefined;
+  showBack?: boolean | undefined;
 };
-type HeaderFooterLayoutProps = ViewProps & ExtraHeaderFooterLayoutProps;
 
 // ### Styles
-const ButtonText = (props: any) => {
+const ButtonText = (props: TextProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: TextStyle = {
     color: theme.colors.secondary,
     fontSize: theme.fontSizes.medium,
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );
 };
 
-const StyledBody = (props: any) => {
+const StyledBody = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     backgroundColor: theme.colors.primary,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
@@ -92,7 +91,7 @@ export const HeaderFooterLayout: FC<HeaderFooterLayoutProps> = ({
           )
           : null}
       />
-      <StyledBody justifyContent={justifyContent} alignItems={alignItems} style={style}>
+      <StyledBody style={[style, { justifyContent, alignItems }]}>
         {children}
       </StyledBody>
     </FullScreenLayout>

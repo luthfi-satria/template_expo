@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, ViewProps, ViewStyle } from 'react-native';
 import appTheme from '../theme';
 
 interface CommonHeaderProps {
@@ -8,58 +8,59 @@ interface CommonHeaderProps {
   itemRight?: React.ReactElement | null;
 }
 
-export const HeaderWrapper = (props: any) => {
+export const HeaderWrapper = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     width: '100%',
-    height: '64px',
-    padding: '0 5px',
+    height: 64,
+    paddingHorizontal: 5,
+    paddingVertical: 0,
     margin: 0,
     flexDirection: 'row',
     backgroundColor: theme.colors.primary,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const HeaderLeft = (props: any) => {
+export const HeaderLeft = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     justifyContent: 'center',
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const HeaderCenter = (props: any) => {
+export const HeaderCenter = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 4,
     justifyContent: 'center',
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const HeaderRight = (props: any) => {
+export const HeaderRight = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     justifyContent: 'center',
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );

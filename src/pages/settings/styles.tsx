@@ -1,11 +1,11 @@
-import { Text, View } from 'react-native';
+import { Text, TextProps, TextStyle, View, ViewProps, ViewStyle } from 'react-native';
 
 import appTheme from '@/theme';
 
-export const ContentWrapper = (props: any) => {
+export const ContentWrapper = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     paddingTop: 0,
     paddingLeft: theme.spacing.medium,
@@ -13,96 +13,98 @@ export const ContentWrapper = (props: any) => {
     paddingRight: theme.spacing.medium,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const SectionLabel = (props: any) => {
+export const SectionLabel = (props: TextProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: TextStyle = {
     color: theme.colors.secondary,
     fontSize: theme.fontSizes.medium,
-    fontSeight: 'bold',
+    fontWeight: 'bold',
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );
 };
 
-export const Label = (props: any) => {
+export const Label = (props: TextProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: TextStyle = {
     color: theme.colors.secondary,
     fontSize: theme.fontSizes.medium,
   };
   return (
-    <Text style={{ ...defaultStyle, ...style }} {...allProps}>
+    <Text style={[defaultStyle, style]} {...allProps}>
       {children}
     </Text>
   );
 };
 
-export const Row = (props: any) => {
+export const Row = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     flexDirection: 'row',
     maxHeight: 64,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    border: `1px solid ${theme.colors.secondary}`,
-    borderTopWidth: 0,
-    borderLeftWidth: 0,
-    borderRightWidth: 0,
+    borderBottomWidth: 1,
+    borderStyle: 'solid',
+    borderColor: `${theme.colors.secondary}`,
+    // borderTopWidth: 0,
+    // borderLeftWidth: 0,
+    // borderRightWidth: 0,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const ColumnLeft = (props: any) => {
+export const ColumnLeft = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'flex-start',
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const ColumnRight = (props: any) => {
+export const ColumnRight = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'flex-end',
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const ButtonWrapper = (props: any) => {
+export const ButtonWrapper = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
 
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     paddingTop: 0,
     paddingBottom: 0,
     paddingLeft: theme.spacing.extralarge,
@@ -110,21 +112,21 @@ export const ButtonWrapper = (props: any) => {
     marginBottom: theme.spacing.medium,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-export const Spacer = (props: any) => {
+export const Spacer = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
 
-  const defaultStyle = {
-    height: `${theme.spacing.medium}px`,
+  const defaultStyle: ViewStyle = {
+    height: theme.spacing.medium,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );

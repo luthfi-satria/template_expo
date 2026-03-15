@@ -2,57 +2,56 @@
 // You will notice that the code for ImagePageWrapper is different
 
 import React, { FC } from 'react';
-import { ImageBackground, ImageSourcePropType, View, ViewProps } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ImageBackground, ImageBackgroundProps, ImageSourcePropType, View, ViewProps, ViewStyle } from 'react-native';
+import { SafeAreaView, SafeAreaViewProps } from 'react-native-safe-area-context';
 
 import appTheme from '@/theme';
 
 // types/interface
-type ExtraFullScreenLayoutProps = {
+type FullScreenLayoutProps = ViewProps & {
   justifyContent?: 'center' | 'flex-start' | 'flex-end' | 'space-between' | 'space-around';
   alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch';
   backgroundImageSrc?: ImageSourcePropType;
   resizeMode?: 'cover' | 'contain' | 'stretch' | 'repeat' | 'center';
 };
-type FullScreenLayoutProps = ExtraFullScreenLayoutProps & ViewProps;
 
-const PageWrapper = (props: any) => {
+const PageWrapper = (props: ViewProps) => {
   const { children, style, ...allProps } = props;
   const theme = appTheme;
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     margin: 0,
     padding: 0,
     backgroundColor: theme.colors.primary,
   };
   return (
-    <View style={{ ...defaultStyle, ...style }} {...allProps}>
+    <View style={[defaultStyle, style]} {...allProps}>
       {children}
     </View>
   );
 };
 
-const ImagePageWrapper = (props: any) => {
+const ImagePageWrapper = (props: ImageBackgroundProps) => {
   const { children, style, source, resizeMode, ...allProps } = props;
 
-  const defaultStyle = {
+  const defaultStyle: ViewStyle = {
     flex: 1,
     margin: 0,
     padding: 0,
   };
 
   return (
-    <ImageBackground source={source} resizeMode={resizeMode} style={{ ...defaultStyle, ...style }} {...allProps}>
+    <ImageBackground source={source} resizeMode={resizeMode} style={[defaultStyle, style]} {...allProps}>
       {children}
     </ImageBackground>
   );
 };
 
-const ContentContainer = (props: any) => {
+const ContentContainer = (props: SafeAreaViewProps) => {
   const { children, style, ...allProps } = props;
-  const defaultStyle = { flex: 1 };
+  const defaultStyle: ViewStyle = { flex: 1 };
   return (
-    <SafeAreaView style={{ ...defaultStyle, ...style }} {...allProps}>
+    <SafeAreaView style={[defaultStyle, style]} {...allProps}>
       {children}
     </SafeAreaView>
   );

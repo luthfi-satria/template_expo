@@ -1,7 +1,7 @@
 // This file defines the controller for the AppConfig model
 
 import { appConfigDefaultState, IAppConfigState } from '@/models/app_config';
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, ReactNode, useContext, useState } from 'react';
 
 //
 //
@@ -42,7 +42,7 @@ const AppConfigContext = createContext(new AppConfigController());
 export const useAppConfig = () => useContext(AppConfigContext);
 
 // export the provider
-export const AppConfigContextProvider = ({ children }: { children: JSX.Element }) => {
+export const AppConfigContextProvider = ({ children }: { children: ReactNode }) => {
   const [appConfig, setAppConfig] = useState(appConfigDefaultState);
   const values = new AppConfigController();
   values.init(appConfig, setAppConfig);

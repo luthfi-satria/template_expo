@@ -1,9 +1,10 @@
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 
 const readFromFS = async (fileUri: string) => {
   let result = '';
   try {
-    result = await FileSystem.readAsStringAsync(fileUri);
+    const file = new File(fileUri);
+    result = await file.text();
   } catch (error) {
     console.log('Error readFromFS: ', error);
   }
@@ -12,7 +13,9 @@ const readFromFS = async (fileUri: string) => {
 
 const writeToFS = async (fileUri: string, content: string) => {
   try {
-    await FileSystem.writeAsStringAsync(fileUri, content);
+    const file = new File(fileUri);
+    await file.create({ intermediates: true });
+    await file.write(content);
     return true;
   } catch (error) {
     console.log('Error writeToFS: ', error);
@@ -20,6 +23,6 @@ const writeToFS = async (fileUri: string, content: string) => {
   }
 };
 
-const getDocumentDirectory = () => FileSystem.documentDirectory;
+const getDocumentDirectory = () => Paths.document;
 
 export { getDocumentDirectory, readFromFS, writeToFS };
