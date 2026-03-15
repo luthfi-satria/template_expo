@@ -20,12 +20,23 @@ android_build() {
   USE_EAS=$2
   rm -f build-*.apk build-*.aab
 
+  # These variables reduce build output
+  export FASTLANE_SKIP_UPDATE_CHECK=1
+  export FASTLANE_HIDE_CHANGELOG=1
+  export FASTLANE_VERBOSE=0
+
+  export npm_config_loglevel=error
+  export YARN_ENABLE_PROGRESS_BARS=0
+  export GRADLE_OPTS="-Dorg.gradle.logging.level=quiet -Dorg.gradle.console=plain"
+
   if [ "$USE_EAS" = "eas" ]; then
     yarn eas build --platform android --profile $FLAVOR --non-interactive --no-wait
   else
-    # limit to 2 CPUs to reduce memory usage
-    taskset -c 2-3 \
-      yarn eas build --platform android --profile $FLAVOR --local --non-interactive
+    # limit to 2 CPUs to reduce memory usage on our linux runners
+    CPU_CONTROL=()
+    if [ "$(uname)" = "Linux" ]; then CPU_CONTROL=(taskset -c 2-3) ; fi
+
+    ${CPU_CONTROL[@]} yarn eas build --platform android --profile $FLAVOR --local --non-interactive
   fi
 }
 
