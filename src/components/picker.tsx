@@ -130,13 +130,13 @@ const Picker = ({ children, selectedValue, onValueChange }: PickerProps) => {
   const [opened, setOpened] = useState(false);
 
   // const childrenArray = React.Children.toArray(children) ;
-  const childrenArray = React.Children.map(children, (child) => {
-    return <>{child}</>;
-  }) ?? [];
+  const childrenArray = (React.Children.map(children, (child) => {
+    return child;
+  }) ?? []) as ReactElement[];
   const numberOfChildren = childrenArray.length;
 
   const renderItems = ({ item, index }: { item: ReactElement; index: number }) => {
-    const itemProps = item!.props as PickerItemProps;
+    const itemProps = item.props as PickerItemProps;
     const isEmptyItem = itemProps.value === '';
     const handlePressItemOption = () => {
       if (!isEmptyItem) onValueChange(itemProps.value, index);
@@ -157,8 +157,8 @@ const Picker = ({ children, selectedValue, onValueChange }: PickerProps) => {
       const selectedItem = childrenArray.filter((item) => {
         const pickerItemProps = item.props as PickerItemProps;
         return pickerItemProps.value === selectedValue;
-      });
-      setSelectedLabel(selectedItem.length === 1 ? selectedItem[0].props.label : '');
+      }) as ReactElement[];
+      setSelectedLabel(selectedItem.length === 1 ? (selectedItem[0].props as PickerItemProps).label : '');
     }
   }, [selectedValue, numberOfChildren, childrenArray]);
 
