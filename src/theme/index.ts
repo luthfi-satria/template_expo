@@ -12,6 +12,7 @@ const commonProperties = {
     extralarge: 32,
   },
   spacing: {
+    xsmall: 5,
     small: 10,
     medium: 20,
     large: 40,
@@ -22,6 +23,13 @@ const commonProperties = {
     medium: 10,
     large: 20,
   },
+  fontWeights: {
+    light: '300' as const,
+    regular: '400' as const,
+    medium: '500' as const,
+    semibold: '600' as const,
+    bold: '700' as const,
+  }
 };
 
 export const darkTheme = {

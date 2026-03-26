@@ -69,7 +69,6 @@ const AccordionContainer = (props: ViewProps) => {
     borderRadius: theme.borderRadius.small,
     marginBottom: theme.spacing.small,
     overflow: 'hidden',
-    backgroundColor: theme.colors.primary,
   };
 
   return (
@@ -90,7 +89,7 @@ const AccordionHeader = (props: ViewProps) => {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: theme.colors.tertiary,
+    backgroundColor: theme.colors.primary,
   };
 
   return (
@@ -107,7 +106,6 @@ const AccordionBody = (props: ViewProps & { scrollable?: boolean; maxBodyHeight?
   const defaultStyle: ViewStyle = {
     paddingVertical: theme.spacing.small,
     paddingHorizontal: theme.spacing.small,
-    backgroundColor: theme.colors.primary,
     gap: theme.spacing.small,
   };
 

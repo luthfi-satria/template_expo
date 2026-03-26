@@ -8,18 +8,20 @@ import { ContentWrapper } from '@/pages/settings/styles';
 import { NormalTextWrapper, TitleText } from '../about/styles';
 import { Input } from '@/components/input';
 import { InputWidgetPage } from './input';
+import { LayoutsWidgetPage } from './layouts';
 
 export const WidgetsPage = () => {
     const router = getRouter();
 
     return (
         <HeaderFooterLayout justifyContent='flex-start' alignItems='flex-start' router={router}>
-            <ContentWrapper>
+            <ContentWrapper style={{backgroundColor: '#ffffff'}}>
                 <TitleText>Widgets Page</TitleText>
                 <Text>This is the widgets page. All available components will be listed here.</Text>
                 <NormalTextWrapper style={{ justifyContent: 'flex-start', alignItems: 'stretch', paddingVertical: 20, paddingHorizontal: 0 }}>
                     
                     <InputWidgetPage />
+                    <LayoutsWidgetPage />
 
                     <Accordion title='Accordion: Reusable API'>
                         <Text>You can pass any React node as children and handle open/close state using the onToggle callback.</Text>

@@ -3,19 +3,11 @@ import { Pressable, Text, TextInput, TextInputProps, TextProps, TextStyle, View,
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 import appTheme from '@/theme';
+import { ContainerComponent } from '../layouts/container';
 
 type PasswordInputProps = TextInputProps & {
   errorMessage?: string;
   initiallyVisible?: boolean;
-};
-
-const InputContainer = ({ children }: { children: React.ReactNode }) => {
-  const defaultStyle: ViewStyle = {
-    width: '100%',
-    position: 'relative',
-  };
-
-  return <View style={defaultStyle}>{children}</View>;
 };
 
 const StyledInput = (props: PasswordInputProps) => {
@@ -93,10 +85,10 @@ export const PasswordInput = ({
 
   return (
     <>
-      <InputContainer>
+      <ContainerComponent>
         <StyledInput secureTextEntry={!isVisible} errorMessage={errorMessage} {...props} />
         <ToggleButton isVisible={isVisible} onPress={() => setIsVisible((prevState) => !prevState)} />
-      </InputContainer>
+      </ContainerComponent>
       {errorMessage.trim() ? <ErrorText>{errorMessage}</ErrorText> : null}
     </>
   );
