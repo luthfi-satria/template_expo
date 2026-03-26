@@ -58,14 +58,6 @@ const commonProperties = {
       fontWeight: '600' as const,
     }
   },
-  badgeColors: {
-    success: '#28b557',
-    warning: '#c29c3c',
-    info: '#3c9cc2',
-    highlight: '#5728b5',
-    error: '#ba1200',
-    default: '#808080',
-  }
 };
 
 export const darkTheme = {
@@ -76,6 +68,12 @@ export const darkTheme = {
     tertiary: '#508aa8',
     accent: '#ba1200',
     error: '#ba1200',
+    success: '#28b557',
+    warning: '#c29c3c',
+    info: '#3c9cc2',
+    highlight: '#5728b5',
+    outline: '#9dd1f1',
+    ghost: 'transparent',
     shades: {
       black: '#000000',
       white: '#ffffff',
@@ -95,6 +93,13 @@ export const lightTheme = {
     secondary: '#031927',
     tertiary: '#508aa8',
     accent: '#ba1200',
+    error: '#ba1200',
+    success: '#28b557',
+    warning: '#c29c3c',
+    info: '#3c9cc2',
+    highlight: '#5728b5',
+    outline: '#9dd1f1',
+    ghost: 'transparent',
     shades: {
       black: '#000000',
       white: '#ffffff',
@@ -103,9 +108,59 @@ export const lightTheme = {
     loadingOverlay: 'rgba(80,80,80,0.5)',
     default: 'white',
     inverse: 'black',
-    error: '#ba1200',
   },
   ...commonProperties,
+};
+
+export const buttonStyle = {
+  base : {
+    borderRadius: commonProperties.borderRadius.medium,
+    paddingVertical: commonProperties.spacing.small,
+    paddingHorizontal: commonProperties.spacing.medium,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    fontSize: commonProperties.fontSizes.medium,
+    fontWeight: commonProperties.fontWeights.medium,
+    textAlign: 'center' as const,
+  },
+  small: {
+    height: 40,
+  },
+  medium: {
+    height: 52,
+  },
+  large: {
+    height: 64,
+  },
+  primary: {
+    backgroundColor: lightTheme.colors.primary,
+    color: lightTheme.colors.secondary,
+  },
+  secondary: {
+    backgroundColor: lightTheme.colors.tertiary,
+    color: lightTheme.colors.secondary,
+  },
+  tertiary: {
+    backgroundColor: lightTheme.colors.accent,
+    color: lightTheme.colors.shades.white,
+  },
+  ghost: {
+    backgroundColor: 'transparent',
+    color: lightTheme.colors.primary,
+    borderColor: lightTheme.colors.primary,
+  },
+  outline: {
+    backgroundColor: 'transparent',
+    color: lightTheme.colors.primary,
+    borderWidth: 1,
+    borderColor: lightTheme.colors.primary,
+  },
+  disabled: {
+    backgroundColor: lightTheme.colors.shades.neutral,
+    color: lightTheme.colors.shades.white,
+    borderWidth: 0,
+  }
 };
 
 const appTheme = lightTheme; // set the light theme as the default.

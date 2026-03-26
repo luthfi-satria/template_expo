@@ -12,17 +12,17 @@ export const BadgeComponent = ({ label, type = 'default', style }: StatusBadgePr
     const getBadgeColor = () => {
         switch (type) {
             case 'success':
-                return appTheme.badgeColors.success;
+                return appTheme.colors.success;
             case 'warning':
-                return appTheme.badgeColors.warning;
+                return appTheme.colors.warning;
             case 'error':
-                return appTheme.badgeColors.error;
+                return appTheme.colors.error;
             case 'info':
-                return appTheme.badgeColors.info;
+                return appTheme.colors.info;
             case 'highlight':
-                return appTheme.badgeColors.highlight;
+                return appTheme.colors.highlight;
             default:
-                return appTheme.badgeColors.default;
+                return appTheme.colors.default;
         }
     }
 

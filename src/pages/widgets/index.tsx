@@ -9,6 +9,7 @@ import { NormalTextWrapper, TitleText } from '../about/styles';
 import { InputWidgetPage } from './input';
 import { LayoutsWidgetPage } from './layouts';
 import { TypographyWidgetPage } from './typography';
+import { ButtonsWidgetPage } from './buttons';
 
 export const WidgetsPage = () => {
     const router = getRouter();
@@ -23,6 +24,7 @@ export const WidgetsPage = () => {
                     <InputWidgetPage />
                     <LayoutsWidgetPage />
                     <TypographyWidgetPage />
+                    <ButtonsWidgetPage />
 
                     <Accordion title='Accordion: Reusable API'>
                         <Text>You can pass any React node as children and handle open/close state using the onToggle callback.</Text>
