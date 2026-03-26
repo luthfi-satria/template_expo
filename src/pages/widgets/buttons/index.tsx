@@ -26,7 +26,7 @@ export const ButtonsWidgetPage = () => {
             
             <SpacerComponent size="medium"/>
 
-            <HeadingComponent level={2}>Icon Button</HeadingComponent>
+            <HeadingComponent level={2}>Icon Buttons</HeadingComponent>
             <AppTextComponent variant="subtext">Icon buttons are buttons that contain only an icon without any text. They are typically used for actions that are easily recognizable by their icon.</AppTextComponent>
             <ContainerComponent style={styles.container}>
                 <AppButtonComponent title="Primary Icon Button" variant="primary" onPress={() => console.log('Primary icon button pressed')} icon={<AppTextComponent>🔍</AppTextComponent>} />
@@ -47,10 +47,9 @@ const styles = StyleSheet.create({
         padding: appTheme.spacing.small,
         backgroundColor: appTheme.colors.shades.white,
         borderRadius: appTheme.borderRadius.medium,
-        elevation: 2,
         shadowColor: appTheme.colors.shades.black,
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.1,
-        shadowRadius: 2,
+        shadowRadius: appTheme.borderRadius.medium,
     }
 });
