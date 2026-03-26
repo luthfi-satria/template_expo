@@ -1,5 +1,5 @@
 import appTheme, { buttonStyle } from "@/theme";
-import { ActivityIndicator, StyleSheet, TouchableOpacity, TouchableOpacityProps, ViewStyle } from "react-native";
+import { ActivityIndicator, StyleSheet, TouchableOpacity, TouchableOpacityProps, View, ViewStyle } from "react-native";
 import { AppTextComponent } from "../typography/app_text";
 
 interface AppButtonProps extends TouchableOpacityProps {
@@ -31,7 +31,7 @@ export const AppButtonComponent = ({ title, variant, size, isLoading, isDisabled
                 <ActivityIndicator color={appTheme.colors.shades.white} />
             ) : (
                 <>
-                    {icon && <ActivityIndicator style={{ marginRight: 8 }} />}
+                    {icon && <View style={{ marginRight: title ? appTheme.spacing.small : 0 }}>{icon}</View>}
                     <AppTextComponent color={variant === 'outline' || variant === 'ghost' ? appTheme.colors.primary : appTheme.colors.shades.white} weight="bold">
                         {title}
                     </AppTextComponent>

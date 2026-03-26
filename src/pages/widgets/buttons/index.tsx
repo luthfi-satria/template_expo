@@ -23,7 +23,22 @@ export const ButtonsWidgetPage = () => {
                 <SpacerComponent size="medium" />
                 <AppButtonComponent title="Ghost Button" variant="ghost" onPress={() => console.log('Ghost button pressed')} />
             </ContainerComponent>
+            
+            <SpacerComponent size="medium"/>
 
+            <HeadingComponent level={2}>Icon Button</HeadingComponent>
+            <AppTextComponent variant="subtext">Icon buttons are buttons that contain only an icon without any text. They are typically used for actions that are easily recognizable by their icon.</AppTextComponent>
+            <ContainerComponent style={styles.container}>
+                <AppButtonComponent title="Primary Icon Button" variant="primary" onPress={() => console.log('Primary icon button pressed')} icon={<AppTextComponent>🔍</AppTextComponent>} />
+                <SpacerComponent size="medium" />
+                <AppButtonComponent title="Secondary Icon Button" variant="secondary" onPress={() => console.log('Secondary icon button pressed')} icon={<AppTextComponent>🔍</AppTextComponent>} />
+                <SpacerComponent size="medium" />
+                <AppButtonComponent title="Tertiary Icon Button" variant="tertiary" onPress={() => console.log('Tertiary icon button pressed')} icon={<AppTextComponent>🔍</AppTextComponent>} />
+                <SpacerComponent size="medium" />
+                <AppButtonComponent title="Outline Icon Button" variant="outline" onPress={() => console.log('Outline icon button pressed')} icon={<AppTextComponent>🔍</AppTextComponent>} />
+                <SpacerComponent size="medium" />
+                <AppButtonComponent title="Ghost Icon Button" variant="ghost" onPress={() => console.log('Ghost icon button pressed')} icon={<AppTextComponent>🔍</AppTextComponent>} />
+            </ContainerComponent>
         </Accordion>
     );
 }
