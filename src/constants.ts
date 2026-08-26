@@ -14,6 +14,6 @@ export enum ApiStatus {
   UNKNOWN,
 }
 
-export const API_KEY = 'c37861c7-7414-4a40-bbd8-3343662e4483';
+export const API_KEY = "c37861c7-7414-4a40-bbd8-3343662e4483";
 // export const API_BASE_URL = 'https://js-rocket-org.github.io/static-api' // no trailing slash
-export const API_BASE_URL = 'https://rlwm.rokt.io/api';
+export const API_BASE_URL = "https://rlwm.rokt.io/api";

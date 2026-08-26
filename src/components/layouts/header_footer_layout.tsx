@@ -1,11 +1,14 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 import { Text, TextProps, TextStyle, View, ViewProps, ViewStyle } from 'react-native';
+import { usePathname } from 'expo-router';
 
 import { FullScreenLayout } from './full_screen_layout';
 import { CommonHeader } from '@/components/common_header';
 import { Button } from '@/components/button';
 import appTheme from '@/theme';
-import { AppRouter, routeCanGoBack, routePop, routePush } from '@/services/router';
+import { AppRouter, routeCanGoBack, routePop, routeReplace } from '@/services/router';
+import { BACKBUTTON_UICON, MENU_ITEMS, MENUBUTTON_UICON } from '@/menu.constants';
+import { DrawerMenu } from '@/components/drawer_menu';
 
 // ### type/interface
 type HeaderFooterLayoutProps = ViewProps & {
@@ -56,44 +59,66 @@ export const HeaderFooterLayout: FC<HeaderFooterLayoutProps> = ({
   showMenu = true,
 }) => {
   const theme = appTheme;
+  const pathname = usePathname();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const onPressBack = () => {
     if (router && routeCanGoBack(router)) routePop(router);
   };
 
   const onPressMenu = () => {
-    if (router) routePush(router, '/settings');
+    if (router) setIsMenuOpen((prevState) => !prevState);
+  };
+
+  const onCloseMenu = () => {
+    setIsMenuOpen(false);
+  };
+
+  const onPressMenuItem = (path: string) => {
+    if (!router) return;
+
+    setIsMenuOpen(false);
+    if (pathname === path) return;
+
+    routeReplace(router, path);
   };
 
   const showGoBack = router && routeCanGoBack(router) && showBack;
-  // only show menu button if not in settings screen
-  const showMenuButton = showMenu;
-
-  const BACKBUTTON_UICON = '\u304F';
-  const MENUBUTTON_UICON = '\u2630';
+  const showMenuButton = !!router && showMenu;
 
   return (
     <FullScreenLayout>
-      <CommonHeader
-        itemLeft={showGoBack
-          ? (
-            <Button backgroundColor={theme.colors.primary} onPress={onPressBack}>
-              <ButtonText>{BACKBUTTON_UICON}</ButtonText>
-            </Button>
-          )
-          : null}
-        itemCenter={<ButtonText></ButtonText>}
-        itemRight={showMenuButton
-          ? (
-            <Button backgroundColor={theme.colors.primary} onPress={onPressMenu}>
-              <ButtonText>{MENUBUTTON_UICON}</ButtonText>
-            </Button>
-          )
-          : null}
-      />
-      <StyledBody style={[style, { justifyContent, alignItems }]}>
-        {children}
-      </StyledBody>
+      <View style={{ flex: 1 }}>
+        <CommonHeader
+          itemLeft={showGoBack
+            ? (
+              <Button backgroundColor={theme.colors.primary} onPress={onPressBack}>
+                <ButtonText>{BACKBUTTON_UICON}</ButtonText>
+              </Button>
+            )
+            : null}
+          itemCenter={<ButtonText></ButtonText>}
+          itemRight={showMenuButton
+            ? (
+              <Button backgroundColor={theme.colors.primary} onPress={onPressMenu}>
+                <ButtonText>{MENUBUTTON_UICON}</ButtonText>
+              </Button>
+            )
+            : null}
+        />
+        <StyledBody style={[style, { justifyContent, alignItems }]}> 
+          {children}
+        </StyledBody>
+        {showMenuButton && (
+          <DrawerMenu
+            isOpen={isMenuOpen}
+            activePath={pathname}
+            items={MENU_ITEMS}
+            onClose={onCloseMenu}
+            onPressItem={onPressMenuItem}
+          />
+        )}
+      </View>
     </FullScreenLayout>
   );
 };

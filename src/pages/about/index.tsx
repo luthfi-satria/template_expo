@@ -25,7 +25,7 @@ export const AboutPage = () => {
   };
 
   return (
-    <HeaderFooterLayout justifyContent='center' alignItems='center' showMenu={false} showBack={true}>
+    <HeaderFooterLayout justifyContent='center' alignItems='center' router={router} showBack={true}>
       <TitleText>About App</TitleText>
       <NormalTextWrapper>
         <IntroText>

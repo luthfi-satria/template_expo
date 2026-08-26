@@ -55,7 +55,7 @@ export const SettingsPage = () => {
   const lang = getLocalizations(appConfigState.languageCode);
 
   return (
-    <HeaderFooterLayout justifyContent='center' alignItems='center' router={router} showMenu={false}>
+    <HeaderFooterLayout justifyContent='center' alignItems='center' router={router}>
       <ContentWrapper>
         <SectionLabel>App Configuration</SectionLabel>
         <SettingOption label='About'>
